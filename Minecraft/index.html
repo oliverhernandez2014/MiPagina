@@ -2,206 +2,484 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>NexCraft | Minecraft Server</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minecraft</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
+    :root {
+      --c-lima: #84cc16;
+      --c-naranja: #f97316;
+      --c-azul: #2563eb;
+      --bg-base: #f4f6fa;
+      --bg-imagen: url('../1.png');
+      --velo-fondo: rgba(244, 246, 250, 0.55);
+      --bg-superficie: rgba(255, 255, 255, 0.9);
+      --bg-tarjeta: rgba(255, 255, 255, 0.92);
+      --bg-boton: #e9edf3;
+      --borde: #cfd6e2;
+      --texto: #0f172a;
+      --texto-suave: #475569;
+    }
+
+    body.tema-negro {
+      --bg-base: #090a0e;
+      --bg-imagen: url('../2.png');
+      --velo-fondo: rgba(9, 10, 14, 0.6);
+      --bg-superficie: rgba(17, 20, 28, 0.9);
+      --bg-tarjeta: rgba(22, 26, 36, 0.92);
+      --bg-boton: #1e2433;
+      --borde: #2b3347;
+      --texto: #f8fafc;
+      --texto-suave: #cbd5e1;
+    }
+
     body {
+      background-color: var(--bg-base);
+      background-image: linear-gradient(var(--velo-fondo), var(--velo-fondo)), var(--bg-imagen);
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: var(--texto);
       font-family: 'Plus Jakarta Sans', sans-serif;
       overflow-x: hidden;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    .mc-fondo {
-      background: linear-gradient(180deg, #1b2822 0%, #24362d 56%, #141916 100%);
+    .superficie {
+      background-color: var(--bg-superficie);
+      border-color: var(--borde);
     }
 
-    .tarjeta-mc {
-      background-color: #18181b;
-      box-shadow: 0 24px 50px -12px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(255, 255, 255, 0.12);
+    .tarjeta-lista {
+      position: relative;
+      overflow: hidden;
+      background-color: var(--bg-tarjeta);
+      border-color: var(--borde);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .icono-lista,
+    .flecha-entrar,
+    .badge-pulso,
+    .firma-animada,
+    .bola-verde-animada {
       transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .tarjeta-mc:hover {
-      transform: translateY(-3px);
+    .bola-verde-animada {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border-radius: 9999px;
+      background-color: #4ade80;
+      box-shadow: 0 0 8px rgba(74, 222, 128, 0.85), 0 0 16px rgba(74, 222, 128, 0.5);
+      vertical-align: middle;
     }
 
-    .panel-lateral-mc {
-      background-color: rgba(20, 22, 21, 0.9);
-      box-shadow: 0 18px 36px -12px rgba(0, 0, 0, 0.68), 0 0 0 1px rgba(255, 255, 255, 0.1);
-      backdrop-filter: blur(6px);
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    .texto-suave {
+      color: var(--texto-suave);
     }
 
-    .panel-lateral-mc:hover {
-      transform: translateY(-2px);
+    .btn-ajustes {
+      background-color: var(--bg-boton);
+      border-color: var(--borde);
+      color: var(--texto);
+      transition: transform 0.18s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
 
-    .btn-mc {
-      transition: transform 0.16s ease, background-color 0.18s ease, filter 0.18s ease;
+    .btn-ajustes.activo-lima {
+      background-color: var(--c-lima);
+      border-color: var(--c-lima);
+      color: #090d03;
     }
 
-    .btn-mc:hover {
-      filter: brightness(1.08);
-      transform: translateY(-2px);
+    .btn-ajustes.activo-naranja {
+      background-color: var(--c-naranja);
+      border-color: var(--c-naranja);
+      color: #140801;
     }
 
-    .btn-mc:active {
-      transform: scale(0.97);
+    .btn-ajustes.activo-azul {
+      background-color: var(--c-azul);
+      border-color: var(--c-azul);
+      color: #ffffff;
     }
 
-    @keyframes flotarSuave {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-4px); }
+    /* ============================================================
+       ANIMACIONES EXCLUSIVAS PARA MODO PC
+       ============================================================ */
+    @keyframes pcFondoPaneo {
+      0% {
+        background-position: 0% 25%;
+        background-size: 100% 100%;
+      }
+      50% {
+        background-position: 100% 75%;
+        background-size: 108% 108%;
+      }
+      100% {
+        background-position: 0% 25%;
+        background-size: 100% 100%;
+      }
     }
 
-    .icono-flotante {
-      animation: flotarSuave 3.2s ease-in-out infinite;
+    @keyframes pcBajarHeader {
+      0% {
+        opacity: 0;
+        transform: translateY(-22px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pcBarraPulso {
+      0%, 100% {
+        transform: translateY(0px);
+        box-shadow: 0 4px 18px rgba(37, 99, 235, 0.16);
+      }
+      50% {
+        transform: translateY(2px);
+        box-shadow: 0 8px 26px rgba(132, 204, 22, 0.22);
+      }
+    }
+
+    @keyframes pcLineaBarra {
+      0% {
+        transform: translateX(-100%);
+      }
+      100% {
+        transform: translateX(220%);
+      }
+    }
+
+    @keyframes pcSubirCascada {
+      0% {
+        opacity: 0;
+        transform: translateY(28px) scale(0.97);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes pcFlotarBienvenida {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-6px);
+      }
+    }
+
+    @keyframes pcBarridoBrillo {
+      0% {
+        transform: translateX(-140%) skewX(-22deg);
+      }
+      100% {
+        transform: translateX(260%) skewX(-22deg);
+      }
+    }
+
+    @keyframes pcPulsoSuave {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.06);
+      }
+    }
+
+    @keyframes pcBamboleoIcono {
+      0%, 100% {
+        transform: rotate(0deg) scale(1);
+      }
+      25% {
+        transform: rotate(-7deg) scale(1.08);
+      }
+      75% {
+        transform: rotate(7deg) scale(1.08);
+      }
+    }
+
+    @keyframes pcBolaVerdeAlumbra {
+      0%, 100% {
+        transform: scale(1);
+        background-color: #4ade80;
+        box-shadow: 0 0 8px rgba(74, 222, 128, 0.8), 0 0 18px rgba(74, 222, 128, 0.5);
+      }
+      50% {
+        transform: scale(1.32);
+        background-color: #86efac;
+        box-shadow: 0 0 16px rgba(74, 222, 128, 1), 0 0 32px rgba(74, 222, 128, 0.9);
+      }
+    }
+
+    body.modo-pc-activo {
+      animation: pcFondoPaneo 24s ease-in-out infinite;
+    }
+
+    body.modo-pc-activo #header-principal {
+      overflow: hidden;
+      animation:
+        pcBajarHeader 0.55s cubic-bezier(0.22, 1, 0.36, 1) both,
+        pcBarraPulso 3.8s ease-in-out 0.6s infinite;
+    }
+
+    body.modo-pc-activo #header-principal::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 45%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--c-lima), var(--c-azul), var(--c-naranja));
+      animation: pcLineaBarra 3.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    body.modo-pc-activo #seccion-encabezado {
+      animation:
+        pcSubirCascada 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both,
+        pcFlotarBienvenida 5.5s ease-in-out 0.8s infinite;
+    }
+
+    body.modo-pc-activo .tarjeta-lista::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.18),
+        transparent
+      );
+      transform: translateX(-140%) skewX(-22deg);
+      pointer-events: none;
+    }
+
+    body.modo-pc-activo .tarjeta-lista:hover {
+      transform: translateY(-4px) scale(1.012);
+    }
+
+    body.modo-pc-activo .tarjeta-lista:hover::after {
+      animation: pcBarridoBrillo 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    body.modo-pc-activo .tarjeta-lista:hover .icono-lista {
+      animation: pcBamboleoIcono 0.65s ease-in-out infinite;
+    }
+
+    body.modo-pc-activo .tarjeta-lista:hover .flecha-entrar {
+      transform: translateX(4px) scale(1.05);
+    }
+
+    body.modo-pc-activo .bola-verde-animada {
+      animation: pcBolaVerdeAlumbra 1.5s ease-in-out infinite;
+    }
+
+    body.modo-pc-activo .badge-pulso {
+      animation: pcPulsoSuave 2.4s ease-in-out infinite;
+    }
+
+    body.modo-pc-activo .firma-animada {
+      animation: pcPulsoSuave 3.2s ease-in-out infinite;
+    }
+
+    body.modo-pc-activo .btn-ajustes:hover {
+      transform: translateY(-2px) scale(1.05);
+    }
+
+    body.modo-pc-activo .btn-ajustes:active {
+      transform: scale(0.95);
+    }
+
+    /* En modo móvil, todo queda estático y limpio */
+    body:not(.modo-pc-activo),
+    body:not(.modo-pc-activo) * {
+      animation: none !important;
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col bg-[#121312] text-white antialiased">
+<body id="cuerpo-principal" class="modo-pc-activo min-h-screen flex flex-col antialiased">
 
-  <!-- BARRA SUPERIOR ESTILO MINECRAFT -->
-  <header class="w-full bg-[#18181b] text-white border-b-2 border-[#2d6a3e] px-4 sm:px-8 h-12 flex items-center justify-between sticky top-0 z-30 shadow-md">
-    <a href="./" class="flex items-center gap-2.5 font-extrabold text-base sm:text-lg tracking-tight hover:opacity-95 transition">
-      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTRIZ--gcmxq1Kecc1e-p5A5WcWAn3j0uOSzZX38gzMlw&s=10.png" alt="NexCraft Icono" class="w-7 h-7 rounded object-cover border border-[#3c8527] shrink-0 shadow-sm" />
-      <span class="tracking-wide">NEXCRAFT</span>
-    </a>
+  <!-- BARRA SUPERIOR HORIZONTAL -->
+  <header id="header-principal" class="superficie border-b sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
 
-    <a href="../" class="text-xs font-bold bg-[#3c8527] hover:bg-[#327020] text-white px-3 py-1 rounded border border-[#52a538] transition">
-      ← Inicio
-    </a>
+      <!-- LOGO, TÍTULO Y REGRESO A INICIO -->
+      <div class="flex items-center gap-3">
+        <a href="./" class="flex items-center gap-3 group">
+          <div class="icono-lista w-10 h-10 rounded-xl bg-[#f97316] text-[#140801] flex items-center justify-center font-black text-base overflow-hidden p-0.5 shrink-0">
+            <img
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTRIZ--gcmxq1Kecc1e-p5A5WcWAn3j0uOSzZX38gzMlw&s=10.png"
+              alt="NexCraft Icono"
+              class="w-full h-full object-cover rounded-lg"
+              onerror="this.style.display='none'; this.parentElement.textContent='MC';"
+            />
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-none">NEXCRAFT</h1>
+            <span class="text-[11px] font-semibold texto-suave">Minecraft Server</span>
+          </div>
+        </a>
+        <a href="../" class="btn-ajustes border px-3 py-1.5 rounded-xl text-xs font-extrabold">
+          ← Inicio
+        </a>
+      </div>
+
+      <!-- CONTROLES HORIZONTALES DE TEMA Y RENDIMIENTO -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="btn-tema-blanco" type="button" onclick="cambiarTema('blanco')" class="btn-ajustes border px-3 py-1.5 rounded-xl text-xs font-extrabold">
+          ⬜ Blanco
+        </button>
+        <button id="btn-tema-negro" type="button" onclick="cambiarTema('negro')" class="btn-ajustes border px-3 py-1.5 rounded-xl text-xs font-extrabold">
+          ⬛ Negro
+        </button>
+        <button id="btn-modo-pc" type="button" onclick="cambiarModoRendimiento('pc')" class="btn-ajustes border px-3 py-1.5 rounded-xl text-xs font-extrabold">
+          💻 Modo PC
+        </button>
+        <button id="btn-modo-movil" type="button" onclick="cambiarModoRendimiento('movil')" class="btn-ajustes border px-3 py-1.5 rounded-xl text-xs font-extrabold">
+          📱 Móvil
+        </button>
+      </div>
+
+    </div>
   </header>
 
-  <!-- FONDO DE BLOQUES CON REGLAS, TARJETA CENTRAL Y NOTICIAS -->
-  <main class="relative flex-1 w-full mc-fondo overflow-hidden flex items-center justify-center p-4 sm:p-8">
-    <canvas id="canvas-mc" class="absolute inset-0 w-full h-full object-cover pointer-events-none"></canvas>
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-7 sm:py-9 flex-1 space-y-6">
 
-    <div class="relative z-10 w-full max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+    <!-- ENCABEZADO CON HORA, DÍA Y FECHA -->
+    <section id="seccion-encabezado" class="tarjeta-lista rounded-2xl p-5 sm:p-6 border border-l-4 border-l-[#f97316] space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="badge-pulso inline-block px-2.5 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-[#f97316] text-[#140801]">
+            Minecraft Server
+          </span>
+          <span class="badge-pulso inline-block px-2.5 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-[#84cc16] text-[#090d03]">
+            NexCraft
+          </span>
+        </div>
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-bold">
+          <span><strong class="text-[#2563eb]">Hora:</strong> <span id="dato-hora">--:--:--</span></span>
+          <span><strong class="text-[#f97316]">Día:</strong> <span id="dato-dia">---</span></span>
+          <span><strong class="text-[#84cc16]">Fecha:</strong> <span id="dato-fecha">--/--/----</span></span>
+        </div>
+      </div>
+
+      <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Servidor NexCraft</h2>
+      <p class="text-xs sm:text-sm leading-relaxed texto-suave">
+        Revisa las reglas del servidor, copia el link de Bedrock o Java y mantente al día con las novedades.
+      </p>
+    </section>
+
+    <!-- REGLAS, TARJETA CENTRAL DE NEXCRAFT Y NOTICIAS -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
 
       <!-- LADO IZQUIERDO: REGLAS DEL SERVER -->
-      <aside class="lg:col-span-3 panel-lateral-mc rounded-2xl overflow-hidden order-2 lg:order-1">
-        <div class="grid grid-cols-4 h-1.5 w-full">
-          <div class="bg-[#3c8527]"></div>
-          <div class="bg-[#5b3c24]"></div>
-          <div class="bg-[#52a538]"></div>
-          <div class="bg-[#3d2818]"></div>
+      <aside class="lg:col-span-3 tarjeta-lista rounded-2xl p-5 border border-l-4 border-l-[#84cc16] space-y-3 order-2 lg:order-1">
+        <div class="flex items-center justify-between">
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#84cc16]">
+            📜 Reglas del Server
+          </span>
+          <span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-[#84cc16]/20 text-[#84cc16] border border-[#84cc16]/40">
+            10 Reglas
+          </span>
         </div>
-        <div class="p-4 sm:p-5 space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-400">
-              📜 Reglas del Server
-            </span>
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
-              10 Reglas
-            </span>
-          </div>
 
-          <h2 class="text-sm font-extrabold tracking-tight">Normas de NexCraft</h2>
-          <ol class="space-y-1.5 text-xs text-zinc-200 leading-snug list-decimal list-inside">
-            <li>Respeta a todos los jugadores.</li>
-            <li>No insultes ni provoques peleas.</li>
-            <li>No hagas spam en el chat.</li>
-            <li>No uses hacks, x-ray ni trampas.</li>
-            <li>No hagas griefing ni robes cofres.</li>
-            <li>No hagas publicidad sin permiso.</li>
-            <li>No suplantes a otros jugadores.</li>
-            <li>Obedece a los administradores.</li>
-            <li>No construyas cosas ofensivas.</li>
-            <li>¡Diviértete y juega limpio!</li>
-          </ol>
-        </div>
+        <h3 class="text-base font-extrabold tracking-tight">Normas de NexCraft</h3>
+        <ol class="space-y-1.5 text-xs texto-suave leading-snug list-decimal list-inside">
+          <li>Respeta a todos los jugadores.</li>
+          <li>No insultes ni provoques peleas.</li>
+          <li>No hagas spam en el chat.</li>
+          <li>No uses hacks, x-ray ni trampas.</li>
+          <li>No hagas griefing ni robes cofres.</li>
+          <li>No hagas publicidad sin permiso.</li>
+          <li>No suplantes a otros jugadores.</li>
+          <li>Obedece a los administradores.</li>
+          <li>No construyas cosas ofensivas.</li>
+          <li>¡Diviértete y juega limpio!</li>
+        </ol>
       </aside>
 
       <!-- CENTRO: TARJETA PRINCIPAL DE NEXCRAFT -->
-      <section class="lg:col-span-6 tarjeta-mc rounded-2xl overflow-hidden order-1 lg:order-2 max-w-md w-full mx-auto">
-
-        <!-- FRANJA SUPERIOR DECORATIVA ESTILO BLOQUE DE TIERRA Y PASTO -->
-        <div class="grid grid-cols-8 h-2 w-full">
-          <div class="bg-[#3c8527]"></div>
-          <div class="bg-[#52a538]"></div>
-          <div class="bg-[#3c8527]"></div>
-          <div class="bg-[#5b3c24]"></div>
-          <div class="bg-[#3c8527]"></div>
-          <div class="bg-[#52a538]"></div>
-          <div class="bg-[#3c8527]"></div>
-          <div class="bg-[#5b3c24]"></div>
-        </div>
-
-        <div class="p-6 sm:p-7 space-y-5">
-          <!-- CABECERA DE TARJETA -->
-          <div class="flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3.5">
-              <div class="icono-flotante w-14 h-14 rounded-2xl bg-[#222523] border border-white/15 p-1.5 flex items-center justify-center shrink-0 shadow-inner">
-                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTRIZ--gcmxq1Kecc1e-p5A5WcWAn3j0uOSzZX38gzMlw&s=10.png" alt="NexCraft" class="w-full h-full rounded-xl object-cover" />
-              </div>
-              <div>
-                <div class="flex items-center gap-2 mb-1">
-                  <span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded bg-[#3c8527] text-white">
-                    <span class="w-1.5 h-1.5 rounded-full bg-lime-300"></span>
-                    Servidor NexCraft
-                  </span>
-                </div>
-                <h1 class="text-2xl font-extrabold tracking-tight leading-none">NexCraft</h1>
-              </div>
+      <section class="lg:col-span-6 tarjeta-lista rounded-2xl p-5 sm:p-6 border border-l-4 border-l-[#f97316] flex flex-col justify-between gap-5 order-1 lg:order-2">
+        <div class="space-y-4">
+          <div class="flex items-center gap-3.5">
+            <div class="icono-lista w-14 h-14 rounded-2xl border flex items-center justify-center overflow-hidden p-1.5 shrink-0" style="border-color: var(--borde); background-color: var(--bg-boton);">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTRIZ--gcmxq1Kecc1e-p5A5WcWAn3j0uOSzZX38gzMlw&s=10.png"
+                alt="NexCraft"
+                class="w-full h-full rounded-xl object-cover"
+                onerror="this.style.display='none'; this.parentElement.textContent='MC';"
+              />
+            </div>
+            <div>
+              <span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded bg-[#84cc16] text-[#090d03] mb-1">
+                Servidor NexCraft
+              </span>
+              <h3 class="text-2xl font-extrabold tracking-tight leading-none">NexCraft</h3>
             </div>
           </div>
 
-          <!-- ETIQUETAS DECORATIVAS -->
           <div class="flex flex-wrap gap-2">
-            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-[#222523] border border-white/10 text-zinc-200">
+            <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg border" style="border-color: var(--borde); background-color: var(--bg-boton);">
               📱 Bedrock Edition
             </span>
-            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-[#222523] border border-white/10 text-zinc-200">
+            <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg border" style="border-color: var(--borde); background-color: var(--bg-boton);">
               💻 Java Edition
             </span>
-            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-[#222523] border border-white/10 text-zinc-200">
+            <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg border" style="border-color: var(--borde); background-color: var(--bg-boton);">
               🧱 Aternos
             </span>
           </div>
 
-          <!-- DESCRIPCIÓN -->
-          <p class="text-xs sm:text-sm text-zinc-200 leading-relaxed">
-            Bienvenido a <strong>NexCraft</strong>, nuestro servidor de Minecraft en Aternos. Elige tu edición —<strong>Bedrock</strong> o <strong>Java</strong>—, copia la dirección correspondiente y entra a construir, explorar y jugar en comunidad.
+          <p class="text-xs sm:text-sm texto-suave leading-relaxed">
+            Bienvenido a <strong style="color: var(--texto);">NexCraft</strong>, nuestro servidor de Minecraft en Aternos. Elige tu edición —<strong style="color: var(--texto);">Bedrock</strong> o <strong style="color: var(--texto);">Java</strong>—, copia la dirección correspondiente y entra a construir, explorar y jugar en comunidad.
           </p>
 
-          <!-- DIRECCIONES DE CONEXIÓN -->
           <div class="space-y-2 text-xs">
-            <div class="p-3 rounded-xl bg-[#222523] border border-white/10 flex items-center justify-between gap-2">
-              <span class="text-zinc-400 font-semibold shrink-0">Bedrock:</span>
-              <span class="font-bold text-emerald-300 truncate">NexCraftBedrock.aternos.me</span>
+            <div class="p-3 rounded-xl border flex items-center justify-between gap-2" style="border-color: var(--borde); background-color: var(--bg-boton);">
+              <span class="texto-suave font-bold shrink-0">Bedrock:</span>
+              <span class="font-extrabold truncate text-[#2563eb]">NexCraftBedrock.aternos.me</span>
             </div>
-            <div class="p-3 rounded-xl bg-[#222523] border border-white/10 flex items-center justify-between gap-2">
-              <span class="text-zinc-400 font-semibold shrink-0">Java:</span>
-              <span class="font-bold text-lime-300 truncate">NexCraftJava.aternos.me</span>
+            <div class="p-3 rounded-xl border flex items-center justify-between gap-2" style="border-color: var(--borde); background-color: var(--bg-boton);">
+              <span class="texto-suave font-bold shrink-0">Java:</span>
+              <span class="font-extrabold truncate text-[#f97316]">NexCraftJava.aternos.me</span>
             </div>
           </div>
+        </div>
 
-          <!-- SOLO LOS DOS BOTONES DE COPIAR URL / LINK DEL SERVER -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+        <div class="space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <button
               id="btn-copiar-bedrock"
+              type="button"
               onclick="copiarBedrock()"
-              class="btn-mc w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#3c8527] hover:bg-[#327020] text-white font-bold text-xs sm:text-sm shadow-lg border border-[#58b43c]/40"
+              class="flecha-entrar w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#84cc16] text-[#090d03] font-extrabold text-xs sm:text-sm transition"
             >
               <span>🔗 Copiar Link Bedrock</span>
             </button>
 
             <button
               id="btn-copiar-java"
+              type="button"
               onclick="copiarJava()"
-              class="btn-mc w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#222523] hover:bg-[#2b2f2c] text-zinc-100 font-bold text-xs sm:text-sm border border-white/15"
+              class="flecha-entrar w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#f97316] text-[#140801] font-extrabold text-xs sm:text-sm transition"
             >
               <span>🔗 Copiar Link Java</span>
             </button>
           </div>
 
-          <!-- PIE DE TARJETA -->
-          <div class="pt-3 border-t border-white/10 flex items-center justify-between text-[11px] text-zinc-400">
+          <div class="pt-3 border-t flex items-center justify-between text-[11px] texto-suave font-semibold" style="border-color: var(--borde);">
             <span>Host: Aternos</span>
             <span>Bedrock & Java</span>
           </div>
@@ -209,60 +487,127 @@
       </section>
 
       <!-- LADO DERECHO: NOTICIAS -->
-      <aside class="lg:col-span-3 panel-lateral-mc rounded-2xl overflow-hidden order-3">
-        <div class="grid grid-cols-4 h-1.5 w-full">
-          <div class="bg-[#5b3c24]"></div>
-          <div class="bg-[#3c8527]"></div>
-          <div class="bg-[#3d2818]"></div>
-          <div class="bg-[#52a538]"></div>
-        </div>
-        <div class="p-4 sm:p-5 space-y-3">
+      <aside class="lg:col-span-3 tarjeta-lista rounded-2xl p-5 border border-l-4 border-l-[#2563eb] flex flex-col justify-between gap-4 order-3">
+        <div class="space-y-3">
           <div class="flex items-center justify-between">
-            <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-400">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#2563eb]">
               📰 Noticias
             </span>
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-[#2563eb]/15 text-[#2563eb] border border-[#2563eb]/30">
               NexCraft
             </span>
           </div>
 
-          <h2 class="text-sm font-extrabold tracking-tight leading-snug">
+          <h3 class="text-base font-extrabold tracking-tight leading-snug">
             ¡SERVIDORES NEXCRAFT LISTOS!
-          </h2>
+          </h3>
 
-          <p class="text-xs font-semibold text-emerald-200 leading-snug">
+          <p class="text-xs font-bold text-[#84cc16] leading-snug">
             ¡Elige tu versión y entra a jugar!
           </p>
 
-          <ul class="space-y-1.5 text-xs text-zinc-200 leading-snug">
+          <ul class="space-y-1.5 text-xs texto-suave leading-snug">
             <li>• Bedrock: NexCraftBedrock.aternos.me</li>
             <li>• Java: NexCraftJava.aternos.me</li>
             <li>• Zonas libres para construir y explorar.</li>
             <li>• ¡Invita a tus amigos a jugar!</li>
           </ul>
 
-          <p class="text-xs font-bold text-white pt-1">
+          <p class="text-xs font-extrabold pt-1">
             ¡Nos vemos dentro de NexCraft!
           </p>
-
-          <div class="pt-1">
-            <button
-              onclick="copiarBedrock()"
-              class="btn-mc w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#3c8527] hover:bg-[#327020] text-white text-xs font-bold border border-[#58b43c]/40"
-            >
-              <span>Copiar Link Bedrock</span>
-              <span>🔗</span>
-            </button>
-          </div>
         </div>
-      </aside>
 
+    <!-- ENLACE DE REGRESO -->
+    <div class="text-center pt-1">
+      <a href="../" class="text-xs texto-suave hover:underline font-semibold transition">
+        ← Volver al inicio principal
+      </a>
     </div>
+
   </main>
 
+  <!-- PIE DE PÁGINA CON ©Copyright: RoinPin Y SERVIDOR: ACTIVO CON BOLA VERDE ANIMADA -->
+  <footer class="superficie border-t mt-auto">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
+      <p class="firma-animada inline-block font-extrabold">
+        <span class="text-[#84cc16]">©Copyright:</span> <span class="text-[#f97316]">RoinPin</span>
+      </p>
+      <div class="text-center sm:text-right leading-tight">
+        <div class="font-extrabold inline-flex items-center gap-1.5">
+          <span>Servidor: Activo</span>
+          <span class="bola-verde-animada" aria-label="Activo"></span>
+        </div>
+        <div class="texto-suave font-semibold">Ultima Acualizacion: 4/12/26</div>
+      </div>
+    </div>
+  </footer>
+
   <script>
+    let temaActual = 'blanco';
     const URL_BEDROCK = 'NexCraftBedrock.aternos.me';
     const URL_JAVA = 'NexCraftJava.aternos.me';
+
+    function actualizarRelojNexCraft() {
+      const ahora = new Date();
+      const dias = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+
+      const horas = String(ahora.getHours()).padStart(2, '0');
+      const minutos = String(ahora.getMinutes()).padStart(2, '0');
+      const segundos = String(ahora.getSeconds()).padStart(2, '0');
+
+      const diaNombre = dias[ahora.getDay()];
+      const diaNum = ahora.getDate();
+      const mesNum = ahora.getMonth() + 1;
+      const anioNum = ahora.getFullYear();
+
+      const elHora = document.getElementById('dato-hora');
+      const elDia = document.getElementById('dato-dia');
+      const elFecha = document.getElementById('dato-fecha');
+
+      if (elHora) elHora.textContent = `${horas}:${minutos}:${segundos}`;
+      if (elDia) elDia.textContent = diaNombre;
+      if (elFecha) elFecha.textContent = `${diaNum}/${mesNum}/${anioNum}`;
+    }
+
+    function cambiarModoRendimiento(modo) {
+      const cuerpo = document.getElementById('cuerpo-principal');
+      const btnPc = document.getElementById('btn-modo-pc');
+      const btnMovil = document.getElementById('btn-modo-movil');
+
+      btnPc.classList.remove('activo-lima', 'activo-naranja', 'activo-azul');
+      btnMovil.classList.remove('activo-lima', 'activo-naranja', 'activo-azul');
+
+      if (modo === 'pc') {
+        cuerpo.classList.add('modo-pc-activo');
+        btnPc.classList.add('activo-azul');
+        localStorage.setItem('portal_modo', 'pc');
+      } else {
+        cuerpo.classList.remove('modo-pc-activo');
+        btnMovil.classList.add('activo-naranja');
+        localStorage.setItem('portal_modo', 'movil');
+      }
+    }
+
+    function cambiarTema(clave) {
+      temaActual = clave === 'negro' ? 'negro' : 'blanco';
+      localStorage.setItem('portal_tema', temaActual);
+
+      const cuerpo = document.getElementById('cuerpo-principal');
+      const btnBlanco = document.getElementById('btn-tema-blanco');
+      const btnNegro = document.getElementById('btn-tema-negro');
+
+      btnBlanco.classList.remove('activo-lima', 'activo-naranja', 'activo-azul');
+      btnNegro.classList.remove('activo-lima', 'activo-naranja', 'activo-azul');
+
+      if (temaActual === 'negro') {
+        cuerpo.classList.add('tema-negro');
+        btnNegro.classList.add('activo-lima');
+      } else {
+        cuerpo.classList.remove('tema-negro');
+        btnBlanco.classList.add('activo-lima');
+      }
+    }
 
     function copiarBedrock() {
       const btn = document.getElementById('btn-copiar-bedrock');
@@ -286,67 +631,15 @@
       }, 2200);
     }
 
-    (function animarPaisajeBloquesMc() {
-      const canvas = document.getElementById('canvas-mc');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      const W = 1280;
-      const H = 680;
-      canvas.width = W;
-      canvas.height = H;
+    (function inicializar() {
+      const temaGuardado = localStorage.getItem('portal_tema') || 'blanco';
+      cambiarTema(temaGuardado);
 
-      const nubes = [
-        { x: 90, y: 70, w: 120, h: 24, speed: 0.2 },
-        { x: 430, y: 115, w: 150, h: 26, speed: 0.14 },
-        { x: 820, y: 65, w: 115, h: 22, speed: 0.23 },
-        { x: 1090, y: 125, w: 105, h: 22, speed: 0.17 }
-      ];
+      const modoGuardado = localStorage.getItem('portal_modo') || (window.innerWidth < 768 ? 'movil' : 'pc');
+      cambiarModoRendimiento(modoGuardado);
 
-      const columnas = [];
-      for (let x = 0; x < W; x += 36) {
-        const alturaBloques = 3 + ((x * 7 + 5) % 6);
-        columnas.push({ x, alturaBloques });
-      }
-
-      function dibujar() {
-        ctx.clearRect(0, 0, W, H);
-
-        ctx.fillStyle = 'rgba(254, 240, 138, 0.22)';
-        ctx.fillRect(W - 170, 56, 56, 56);
-
-        nubes.forEach(n => {
-          n.x += n.speed;
-          if (n.x > W + 40) n.x = -n.w - 40;
-          ctx.fillStyle = 'rgba(255, 255, 255, 0.13)';
-          ctx.fillRect(n.x, n.y, n.w, n.h);
-          ctx.fillRect(n.x + 18, n.y - 10, n.w - 36, 10);
-        });
-
-        const tamBloque = 28;
-        const baseY = H - tamBloque;
-
-        columnas.forEach(col => {
-          for (let i = 0; i < col.alturaBloques; i++) {
-            const by = baseY - i * tamBloque;
-            if (i === col.alturaBloques - 1) {
-              ctx.fillStyle = '#5b3c24';
-              ctx.fillRect(col.x, by, tamBloque, tamBloque);
-              ctx.fillStyle = '#3c8527';
-              ctx.fillRect(col.x, by, tamBloque, 9);
-            } else {
-              ctx.fillStyle = i < 2 ? '#4a301c' : '#3a3d40';
-              ctx.fillRect(col.x, by, tamBloque, tamBloque);
-            }
-            ctx.strokeStyle = 'rgba(0, 0, 0, 0.25)';
-            ctx.lineWidth = 1;
-            ctx.strokeRect(col.x + 0.5, by + 0.5, tamBloque - 1, tamBloque - 1);
-          }
-        });
-
-        requestAnimationFrame(dibujar);
-      }
-
-      dibujar();
+      actualizarRelojNexCraft();
+      setInterval(actualizarRelojNexCraft, 1000);
     })();
   </script>
 </body>
