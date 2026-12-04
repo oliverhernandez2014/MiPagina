@@ -2,272 +2,531 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>NovaPlay | Portal Web Moderno</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaPlay | Portal Web</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
+
   <style>
-    body { 
-      transition: background-color 0.35s ease, color 0.25s ease; 
-      overflow-x: hidden; 
+    :root {
+      --c-lima: #84cc16;
+      --c-naranja: #f97316;
+      --c-azul: #2563eb;
+      --bg-base: #f4f6fa;
+      --bg-imagen: url('../1.png');
+      --velo-fondo: rgba(244, 246, 250, 0.55);
+      --bg-superficie: rgba(255, 255, 255, 0.9);
+      --bg-tarjeta: rgba(255, 255, 255, 0.92);
+      --bg-boton: #e9edf3;
+      --borde: #cfd6e2;
+      --texto: #0f172a;
+      --texto-suave: #475569;
+    }
+
+    body.tema-negro {
+      --bg-base: #090a0e;
+      --bg-imagen: url('../2.png');
+      --velo-fondo: rgba(9, 10, 14, 0.6);
+      --bg-superficie: rgba(17, 20, 28, 0.9);
+      --bg-tarjeta: rgba(22, 26, 36, 0.92);
+      --bg-boton: #1e2433;
+      --borde: #2b3347;
+      --texto: #f8fafc;
+      --texto-suave: #cbd5e1;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      background-image: linear-gradient(var(--velo-fondo), var(--velo-fondo)), var(--bg-imagen);
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: var(--texto);
       font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    /* ==========================================================
-       ANIMACIONES FLUIDAS MODERNAS: TARJETAS, ICONOS Y BOTONES
-       ========================================================== */
-    .app-card {
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, border-color 0.25s ease;
+    .superficie {
+      background-color: var(--bg-superficie);
+      border-color: var(--borde);
     }
 
-    body.modo-pc-activo .app-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 18px 32px -12px rgba(0, 0, 0, 0.45);
+    .tarjeta-lista {
+      position: relative;
+      overflow: hidden;
+      background-color: var(--bg-tarjeta);
+      border-color: var(--borde);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, background-color 0.25s ease;
     }
 
-    body.modo-pc-activo .app-card:hover .icon-box {
-      transform: scale(1.08);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    .icono-lista,
+    .flecha-entrar,
+    .badge-pulso,
+    .firma-animada,
+    .bola-verde-animada {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .icon-box {
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    .bola-verde-animada {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border-radius: 9999px;
+      background-color: #4ade80;
+      box-shadow: 0 0 8px rgba(74, 222, 128, 0.85), 0 0 16px rgba(74, 222, 128, 0.5);
+      vertical-align: middle;
     }
 
-    body.modo-pc-activo button:hover, 
-    body.modo-pc-activo .app-card a:hover {
-      transform: scale(1.03);
-      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease;
+    .texto-suave {
+      color: var(--texto-suave);
     }
 
-    body.modo-pc-activo button:active, 
-    body.modo-pc-activo a:active {
-      transform: scale(0.96) !important;
-      transition: transform 0.07s ease;
+    .btn-ajustes {
+      background-color: var(--bg-boton);
+      border-color: var(--borde);
+      color: var(--texto);
+      transition: transform 0.18s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-ajustes.activo-lima {
+      background-color: var(--c-lima);
+      border-color: var(--c-lima);
+      color: #090d03;
+    }
+
+    .btn-ajustes.activo-naranja {
+      background-color: var(--c-naranja);
+      border-color: var(--c-naranja);
+      color: #140801;
+    }
+
+    .btn-ajustes.activo-azul {
+      background-color: var(--c-azul);
+      border-color: var(--c-azul);
+      color: #ffffff;
+    }
+
+    /* ============================================================
+       ANIMACIONES EXCLUSIVAS PARA MODO PC
+       ============================================================ */
+    @keyframes pcFondoPaneo {
+      0% {
+        background-position: 0% 25%;
+        background-size: 100% 100%;
+      }
+      50% {
+        background-position: 100% 75%;
+        background-size: 108% 108%;
+      }
+      100% {
+        background-position: 0% 25%;
+        background-size: 100% 100%;
+      }
+    }
+
+    @keyframes pcBajarHeader {
+      0% {
+        opacity: 0;
+        transform: translateY(-22px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pcBarraPulso {
+      0%, 100% {
+        transform: translateY(0px);
+        box-shadow: 0 4px 18px rgba(37, 99, 235, 0.16);
+      }
+      50% {
+        transform: translateY(2px);
+        box-shadow: 0 8px 26px rgba(132, 204, 22, 0.22);
+      }
+    }
+
+    @keyframes pcLineaBarra {
+      0% {
+        transform: translateX(-100%);
+      }
+      100% {
+        transform: translateX(220%);
+      }
+    }
+
+    @keyframes pcSubirCascada {
+      0% {
+        opacity: 0;
+        transform: translateY(28px) scale(0.97);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes pcFlotarBienvenida {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-6px);
+      }
+    }
+
+    @keyframes pcBarridoBrillo {
+      0% {
+        transform: translateX(-140%) skewX(-22deg);
+      }
+      100% {
+        transform: translateX(260%) skewX(-22deg);
+      }
+    }
+
+    @keyframes pcPulsoSuave {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.06);
+      }
+    }
+
+    @keyframes pcBamboleoIcono {
+      0%, 100% {
+        transform: rotate(0deg) scale(1);
+      }
+      25% {
+        transform: rotate(-7deg) scale(1.08);
+      }
+      75% {
+        transform: rotate(7deg) scale(1.08);
+      }
+    }
+
+    @keyframes pcBolaVerdeAlumbra {
+      0%, 100% {
+        transform: scale(1);
+        background-color: #4ade80;
+        box-shadow: 0 0 8px rgba(74, 222, 128, 0.8), 0 0 18px rgba(74, 222, 128, 0.5);
+      }
+      50% {
+        transform: scale(1.32);
+        background-color: #86efac;
+        box-shadow: 0 0 16px rgba(74, 222, 128, 1), 0 0 32px rgba(74, 222, 128, 0.9);
+      }
+    }
+
+    body.modo-pc-activo {
+      animation: pcFondoPaneo 24s ease-in-out infinite;
+    }
+
+    body.modo-pc-activo #header-principal {
+      overflow: hidden;
+      animation:
+        pcBajarHeader 0.55s cubic-bezier(0.22, 1, 0.36, 1) both,
+        pcBarraPulso 3.8s ease-in-out 0.6s infinite;
+    }
+
+    body.modo-pc-activo #header-principal::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 45%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--c-lima), var(--c-azul), var(--c-naranja));
+      animation: pcLineaBarra 3.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    body.modo-pc-activo #seccion-encabezado {
+      animation:
+        pcSubirCascada 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both,
+        pcFlotarBienvenida 5.5s ease-in-out 0.8s infinite;
+    }
+
+    body.modo-pc-activo .tarjeta-lista::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.18),
+        transparent
+      );
+      transform: translateX(-140%) skewX(-22deg);
+      pointer-events: none;
+    }
+
+    body.modo-pc-activo .tarjeta-lista:hover {
+      transform: translateY(-4px) scale(1.012);
+    }
+
+    body.modo-pc-activo .tarjeta-lista:hover::after {
+      animation: pcBarridoBrillo 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    body.modo-pc-activo .tarjeta-lista:hover .icono-lista {
+      animation: pcBamboleoIcono 0.65s ease-in-out infinite;
+    }
+
+    body.modo-pc-activo .tarjeta-lista:hover .flecha-entrar {
+      transform: translateX(4px) scale(1.05);
+    }
+
+    body.modo-pc-activo .bola-verde-animada {
+      animation: pcBolaVerdeAlumbra 1.5s ease-in-out infinite;
+    }
+
+    body.modo-pc-activo .badge-pulso {
+      animation: pcPulsoSuave 2.4s ease-in-out infinite;
+    }
+
+    body.modo-pc-activo .firma-animada {
+      animation: pcPulsoSuave 3.2s ease-in-out infinite;
+    }
+
+    body.modo-pc-activo .btn-ajustes:hover {
+      transform: translateY(-2px) scale(1.05);
+    }
+
+    body.modo-pc-activo .btn-ajustes:active {
+      transform: scale(0.95);
+    }
+
+    /* En modo móvil, todo queda estático y limpio */
+    body:not(.modo-pc-activo),
+    body:not(.modo-pc-activo) * {
+      animation: none !important;
     }
 
     .scrollbar-none::-webkit-scrollbar { display: none; }
     .scrollbar-none { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body id="cuerpo-principal" class="modo-pc-activo min-h-screen flex flex-col md:flex-row antialiased">
+<body id="cuerpo-principal" class="modo-pc-activo min-h-screen flex flex-col antialiased">
 
-  <!-- FONDO OSCURO MÓVIL -->
-  <div id="mobile-overlay" onclick="toggleSidebar()" class="fixed inset-0 bg-black z-40 hidden md:hidden"></div>
+  <!-- BARRA SUPERIOR HORIZONTAL -->
+  <header id="header-principal" class="superficie border-b sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
 
-  <!-- PANEL LATERAL -->
-  <aside id="sidebar-panel" class="fixed inset-y-0 left-0 w-72 sm:w-80 transform -translate-x-full md:translate-x-0 md:sticky md:top-0 md:h-screen flex flex-col justify-between p-5 sm:p-6 border-r transition-transform duration-200 ease-out z-50 overflow-y-auto">
-    <div class="space-y-6">
-      <div class="flex items-center justify-between pb-4 border-b border-current/15">
-        <div class="flex items-center gap-3 cursor-pointer" onclick="cerrarVisor(); seleccionarCategoria('Todos'); cerrarSidebarMobile();">
-          <div id="logo-header-box" class="w-11 h-11 rounded-2xl flex items-center justify-center font-black text-xl shadow-sm overflow-hidden p-1">
-            <img src="https://play-lh.googleusercontent.com/Vt3x_xEWabXw14MyYKfeFGazAxLFKg4Q-rAowh_ZYAI3-kcX7qkots-9opxGglSJ3vIbG9iBF2vppWjihACH" alt="NovaPlay Logo" class="w-full h-full object-cover rounded-xl" />
+      <!-- LOGO, TÍTULO Y REGRESO A INICIO -->
+      <div class="flex items-center gap-3">
+        <a href="./" class="flex items-center gap-3 group">
+          <div class="icono-lista w-10 h-10 rounded-xl bg-[#2563eb] text-white flex items-center justify-center font-black text-base overflow-hidden p-0.5 shrink-0">
+            <img
+              src="https://play-lh.googleusercontent.com/Vt3x_xEWabXw14MyYKfeFGazAxLFKg4Q-rAowh_ZYAI3-kcX7qkots-9opxGglSJ3vIbG9iBF2vppWjihACH"
+              alt="NovaPlay"
+              class="w-full h-full object-cover rounded-lg"
+              onerror="this.style.display='none'; this.parentElement.textContent='NP';"
+            />
           </div>
           <div>
-            <h1 class="text-base font-extrabold tracking-tight leading-tight">NOVAPLAY</h1>
-            <p id="sub-etiqueta-header" class="text-[10px] font-semibold tracking-wider uppercase opacity-70">Apps & Juegos Web</p>
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-none">NOVAPLAY</h1>
+            <span class="text-[11px] font-semibold texto-suave">Apps y Juegos Web</span>
           </div>
-        </div>
-        <button onclick="toggleSidebar()" class="md:hidden p-2 rounded-xl bg-zinc-800 text-white text-sm font-bold">✕</button>
+        </a>
+        <a href="../" class="btn-ajustes border px-3 py-1.5 rounded-xl text-xs font-extrabold">
+          ← Inicio
+        </a>
       </div>
 
-      <!-- INTERRUPTOR DE MODO PC / MÓVIL -->
-      <div id="caja-rendimiento" class="p-3.5 rounded-2xl border space-y-2.5">
-        <span class="text-[10px] font-bold uppercase tracking-wider opacity-70 block">Rendimiento Visual</span>
-        <div class="grid grid-cols-2 gap-2">
-          <button id="btn-modo-pc" onclick="cambiarModoRendimiento('pc')" class="py-2 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1">
-            💻 Modo PC
-          </button>
-          <button id="btn-modo-movil" onclick="cambiarModoRendimiento('movil')" class="py-2 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1">
-            📱 Modo Móvil
-          </button>
-        </div>
+      <!-- CONTROLES HORIZONTALES DE TEMA Y RENDIMIENTO -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="btn-tema-blanco" type="button" onclick="cambiarTema('blanco')" class="btn-ajustes border px-3 py-1.5 rounded-xl text-xs font-extrabold">
+          ⬜ Blanco
+        </button>
+        <button id="btn-tema-negro" type="button" onclick="cambiarTema('negro')" class="btn-ajustes border px-3 py-1.5 rounded-xl text-xs font-extrabold">
+          ⬛ Negro
+        </button>
+        <button id="btn-modo-pc" type="button" onclick="cambiarModoRendimiento('pc')" class="btn-ajustes border px-3 py-1.5 rounded-xl text-xs font-extrabold">
+          💻 Modo PC
+        </button>
+        <button id="btn-modo-movil" type="button" onclick="cambiarModoRendimiento('movil')" class="btn-ajustes border px-3 py-1.5 rounded-xl text-xs font-extrabold">
+          📱 Móvil
+        </button>
       </div>
 
-      <!-- SELECTOR DE TEMA: BLANCO Y NEGRO -->
-      <div class="space-y-2.5">
-        <p class="text-[10px] font-bold uppercase tracking-wider opacity-70">Apariencia</p>
-        <div class="grid grid-cols-2 gap-2">
-          <button id="btn-tema-blanco" onclick="cambiarTema('blanco', true)" class="p-3 rounded-xl text-xs font-bold text-center transition">
-            ⬜ Blanco
-          </button>
-          <button id="btn-tema-negro" onclick="cambiarTema('negro', true)" class="p-3 rounded-xl text-xs font-bold text-center transition">
-            ⬛ Negro
-          </button>
-        </div>
-      </div>
     </div>
-
-    <div class="pt-4 mt-6 border-t border-current/15 text-[11px] opacity-70 flex items-center justify-between">
-      <span id="texto-estado-modo">Modo PC (Animaciones ON)</span>
-      <span id="texto-tema-activo" class="font-semibold">Negro</span>
-    </div>
-  </aside>
+  </header>
 
   <!-- CONTENIDO PRINCIPAL -->
-  <div class="flex-1 flex flex-col min-h-screen w-full">
-    
-    <header id="barra-superior" class="py-3.5 px-4 sm:px-8 sticky top-0 z-30 border-b flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-      <div class="flex items-center justify-between gap-3">
-        <div class="flex items-center gap-2.5">
-          <button id="btn-menu-movil" onclick="toggleSidebar()" aria-label="Abrir menú" class="md:hidden px-3 py-2 rounded-xl border text-xs font-bold">
-            ☰ Menú
-          </button>
-          <span id="banner-badge" class="text-[10px] font-extrabold px-3 py-1.5 rounded-full uppercase tracking-wider truncate max-w-[190px] sm:max-w-none">
+  <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-7 sm:py-9 flex-1 space-y-6">
+
+    <!-- ENCABEZADO CON HORA, DÍA, FECHA Y BUSCADOR -->
+    <section id="seccion-encabezado" class="tarjeta-lista rounded-2xl p-5 sm:p-6 border border-l-4 border-l-[#2563eb] space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="badge-pulso inline-block px-2.5 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-[#2563eb] text-white">
             NovaPlay
           </span>
+          <span class="badge-pulso inline-block px-2.5 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-[#84cc16] text-[#090d03]" id="contador-proyectos">
+            0 elementos disponibles
+          </span>
         </div>
-        <div class="text-xs font-medium opacity-70 hidden lg:block">
-          Herramientas, productividad y juegos en navegador
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-bold">
+          <span><strong class="text-[#2563eb]">Hora:</strong> <span id="dato-hora">--:--:--</span></span>
+          <span><strong class="text-[#f97316]">Día:</strong> <span id="dato-dia">---</span></span>
+          <span><strong class="text-[#84cc16]">Fecha:</strong> <span id="dato-fecha">--/--/----</span></span>
         </div>
       </div>
 
-      <div class="w-full sm:max-w-xs md:max-w-md relative">
-        <input id="buscador-principal" type="text" placeholder="Buscar herramienta, app o juego..." oninput="renderizarProyectos()" class="w-full rounded-2xl pl-4 pr-9 py-2.5 text-xs focus:outline-none font-medium border transition" />
-        <span class="absolute right-3.5 top-2.5 opacity-60 text-xs pointer-events-none">🔍</span>
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="space-y-1">
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Explorar Espacio</h2>
+          <p class="text-xs sm:text-sm leading-relaxed texto-suave">
+            Herramientas, productividad y juegos listos para abrir directo desde el navegador.
+          </p>
+        </div>
+
+        <div class="w-full md:max-w-xs relative">
+          <input
+            id="buscador-principal"
+            type="text"
+            placeholder="Buscar herramienta, app o juego..."
+            oninput="renderizarProyectos()"
+            class="btn-ajustes w-full rounded-xl pl-4 pr-9 py-2.5 text-xs font-semibold border focus:outline-none"
+          />
+          <span class="absolute right-3 top-2.5 texto-suave text-xs pointer-events-none">🔍</span>
+        </div>
       </div>
-    </header>
 
-    <main class="max-w-7xl w-full mx-auto px-4 sm:px-8 py-7 flex-1 flex flex-col">
+      <!-- CATEGORÍAS -->
+      <div id="barra-categorias" class="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none"></div>
+    </section>
 
-      <!-- VISOR -->
-      <section id="seccion-visor" class="hidden mb-8">
-        <div class="rounded-3xl overflow-hidden border border-zinc-800 bg-zinc-950 shadow-2xl">
-          <div class="px-4 sm:px-6 py-3.5 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-zinc-950 border-b border-zinc-800">
-            <div class="flex items-center justify-between sm:justify-start gap-3">
-              <button onclick="cerrarVisor()" class="px-3.5 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-white text-xs font-bold transition flex items-center gap-1.5">
-                ← Volver
-              </button>
-              <div class="flex items-center gap-2.5 truncate">
-                <span id="visor-icono" class="text-xl shrink-0">🚀</span>
-                <div class="truncate">
-                  <h3 id="visor-titulo" class="font-bold text-xs sm:text-sm text-white truncate">Proyecto</h3>
-                  <span id="visor-categoria" class="text-[10px] font-semibold text-zinc-400 uppercase tracking-wider block">Categoría</span>
-                </div>
-              </div>
-            </div>
+    <!-- GRID DE APPS Y JUEGOS -->
+    <section id="grid-proyectos" aria-label="Catálogo NovaPlay" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></section>
 
-            <div class="grid grid-cols-3 sm:flex items-center gap-2">
-              <button onclick="reiniciarProyecto()" class="px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-white text-[11px] sm:text-xs font-semibold text-center">🔄 Reiniciar</button>
-              <a id="btn-nueva-pestana" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-white text-[11px] sm:text-xs font-semibold text-center">↗ Pestaña</a>
-              <button onclick="pantallaCompleta()" class="px-3 py-2 rounded-xl bg-white text-zinc-950 font-bold text-[11px] sm:text-xs text-center">⛶ Full</button>
-            </div>
-          </div>
+    <!-- ESTADO VACÍO -->
+    <div id="estado-vacio" class="hidden tarjeta-lista rounded-2xl p-10 text-center max-w-md mx-auto border">
+      <div class="w-12 h-12 rounded-2xl bg-[#2563eb]/15 text-[#2563eb] flex items-center justify-center text-2xl mx-auto mb-3">🔍</div>
+      <h3 class="text-sm font-extrabold mb-1">Sin resultados</h3>
+      <p class="text-xs texto-suave">Prueba con otro filtro o término de búsqueda.</p>
+    </div>
 
-          <div id="contenedor-iframe" class="relative w-full bg-black h-[65vh] sm:h-auto sm:aspect-video max-h-[80vh]">
-            <iframe id="frame-proyecto" src="about:blank" class="w-full h-full border-0" allow="autoplay; fullscreen; gamepad; clipboard-write" allowfullscreen></iframe>
-          </div>
+    <!-- ENLACE DE REGRESO -->
+    <div class="text-center pt-1">
+      <a href="../" class="text-xs texto-suave hover:underline font-semibold transition">
+        ← Volver al inicio principal
+      </a>
+    </div>
+
+  </main>
+
+  <!-- PIE DE PÁGINA CON ©Copyright: RoinPin Y SERVIDOR: ACTIVO CON BOLA VERDE ANIMADA -->
+  <footer class="superficie border-t mt-auto">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
+      <p class="firma-animada inline-block font-extrabold">
+        <span class="text-[#84cc16]">©Copyright:</span> <span class="text-[#f97316]">RoinPin</span>
+      </p>
+      <div class="text-center sm:text-right leading-tight">
+        <div class="font-extrabold inline-flex items-center gap-1.5">
+          <span>Servidor: Activo</span>
+          <span class="bola-verde-animada" aria-label="Activo"></span>
         </div>
-      </section>
-
-      <!-- CATÁLOGO -->
-      <section id="seccion-catalogo" class="flex-1 flex flex-col">
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6 pb-4 border-b border-current/15">
-          <div>
-            <h2 id="titulo-directorio" class="text-xl sm:text-2xl font-extrabold tracking-tight">Explorar Espacio</h2>
-            <p id="contador-proyectos" class="text-[11px] font-semibold opacity-70 mt-0.5 uppercase tracking-wider">0 elementos disponibles</p>
-          </div>
-          
-          <div id="barra-categorias" class="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none -mx-4 px-4 sm:mx-0 sm:px-0"></div>
-        </div>
-
-        <div id="grid-proyectos" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6"></div>
-
-        <div id="estado-vacio" class="hidden rounded-3xl border border-dashed border-current/25 p-12 text-center max-w-md mx-auto my-10">
-          <div id="icono-vacio" class="w-14 h-14 rounded-2xl flex items-center justify-center text-2xl mx-auto mb-3">🔍</div>
-          <h4 class="text-sm font-bold mb-1">Sin resultados</h4>
-          <p class="text-xs opacity-70">Prueba con otro filtro o término de búsqueda.</p>
-        </div>
-      </section>
-
-    </main>
-
-    <footer id="footer-principal" class="py-5 px-4 sm:px-8 text-xs border-t mt-auto">
-      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left opacity-75">
-        <p class="font-semibold">NovaPlay — Plataforma Web Multifunción</p>
-        <p>Apps, herramientas y juegos en navegador</p>
+        <div class="texto-suave font-semibold">Ultima Acualizacion: 4/12/26</div>
       </div>
-    </footer>
-  </div>
+    </div>
+  </footer>
 
   <script>
-    let temaActual = 'negro';
+    let temaActual = 'blanco';
 
     const LISTA_PROYECTOS = [
-      { id: 'among-us', title: 'Among Us', category: 'Arcade', iconUrl: 'https://images.seeklogo.com/logo-png/41/2/among-us-logo-png_seeklogo-410042.png', description: 'Descubre al impostor antes de que sea demasiado tarde.', url: './AmongUS/' },
-      { id: 'angry-birds', title: 'Angry Birds', category: 'Arcade', iconUrl: 'https://www.angrybirds.com/wp-content/uploads/2022/05/ABF_App_Logo-800x800.jpg', description: 'Lanza aves y destruye las estructuras enemigas.', url: './AngryBirds/' },
-      { id: 'dash-game', title: 'Dash Game', category: 'Arcade', iconUrl: 'https://img.magnific.com/premium-vector/8bit-pixelated-style-star-icon-vector-illustration_1120563-33205.jpg?semt=ais_hybrid&w=740&q=80', description: 'Videojuego exclusivo de la plataforma.', url: './DashGame/' },
-      { id: 'excel', title: 'Excel', category: 'Productividad', iconUrl: 'https://mailmeteor.com/logos/assets/PNG/Microsoft_Office_Excel_Logo_512px.png', description: 'Hoja de cálculo web interactiva para datos y tablas.', url: './Excel/' },
-      { id: 'geometry-dash', title: 'Geometry Dash', category: 'Arcade', iconUrl: 'https://iconlogovector.com/uploads/images/2024/11/lg-672f6390ae1ce-Geometry-Dash.webp', description: 'Salta y esquiva los obstáculos al ritmo.', url: './GeometryDash/' },
-      { id: 'marcador', title: 'Marcador', category: 'Herramientas', iconUrl: 'https://images.vexels.com/media/users/3/146858/isolated/preview/bc1e175617f4066c16d64f863e1c6ad4-icono-de-marcador-de-futbol.png', description: 'Tablero de puntuación y control de tiempo.', url: './Marcador/' },
-      { id: 'minecraft', title: 'Minecraft', category: 'Arcade', iconUrl: 'https://cdn.freebiesupply.com/logos/large/2x/minecraft-1-logo-png-transparent.png', description: 'Aventura y construcción en mundo abierto.', url: './Minecraft/' },
-      { id: 'power-point', title: 'Power Point', category: 'Productividad', iconUrl: 'https://mailmeteor.com/logos/assets/PNG/Microsoft_Office_PowerPoint_Logo_512px.png', description: 'Creador y visor de presentaciones web.', url: './PowerPoint/' },
-      { id: 'rocket-league', title: 'Rocket League', category: 'Deportes', iconUrl: 'https://upload.wikimedia.org/wikipedia/commons/e/e0/Rocket_League_coverart.jpg', description: 'Fútbol arcade de alta velocidad con autos propulsados por cohetes.', url: './RocketLeague/' },
-      { id: 'school-party-craft', title: 'School Party Craft', category: 'Arcade', iconUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQelfdd1I8LvAsu13pFoW0EE31PeXhFXMUw96drzz2IOw&s=10', description: 'Divertido juego de bloques con temática escolar.', url: './SchoolPartyCraft/' },
-      { id: 'sistema-operativos', title: 'Sistema Operativos', category: 'Sistema', iconUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Windows_logo_-_2021.svg/960px-Windows_logo_-_2021.svg.png', description: 'Simulador de entorno de sistema operativo web.', url: './SistemaOperativos/' },
-      { id: 'traductor', title: 'Traductor', category: 'Herramientas', iconUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Google_Translate_logo.svg/1280px-Google_Translate_logo.svg.png', description: 'Traductor de texto rápido y eficiente.', url: './Traductor/' },
-      { id: 'volumen', title: 'Volumen', category: 'Cálculo', iconUrl: 'https://cdn-icons-png.flaticon.com/512/2902/2902663.png', description: 'Calculadora de volumen y capacidad geométrica.', url: './Volumen/' },
-      { id: 'word', title: 'Word', category: 'Productividad', iconUrl: 'https://mailmeteor.com/logos/assets/PNG/Microsoft_Office_Word_Logo_512px.png', description: 'Procesador de textos web integrado.', url: './Word/' }
+      { id: 'among-us', title: 'Among Us', category: 'Arcade', accent: '#ef4444', iconUrl: 'https://images.seeklogo.com/logo-png/41/2/among-us-logo-png_seeklogo-410042.png', description: 'Descubre al impostor antes de que sea demasiado tarde.', url: './AmongUS/' },
+      { id: 'angry-birds', title: 'Angry Birds', category: 'Arcade', accent: '#f97316', iconUrl: 'https://www.angrybirds.com/wp-content/uploads/2022/05/ABF_App_Logo-800x800.jpg', description: 'Lanza aves y destruye las estructuras enemigas.', url: './AngryBirds/' },
+      { id: 'dash-game', title: 'Dash Game', category: 'Arcade', accent: '#84cc16', iconUrl: 'https://img.magnific.com/premium-vector/8bit-pixelated-style-star-icon-vector-illustration_1120563-33205.jpg?semt=ais_hybrid&w=740&q=80', description: 'Videojuego exclusivo de la plataforma.', url: './DashGame/' },
+      { id: 'excel', title: 'Excel', category: 'Productividad', accent: '#10b981', iconUrl: 'https://mailmeteor.com/logos/assets/PNG/Microsoft_Office_Excel_Logo_512px.png', description: 'Hoja de cálculo web interactiva para datos y tablas.', url: './Excel/' },
+      { id: 'geometry-dash', title: 'Geometry Dash', category: 'Arcade', accent: '#2563eb', iconUrl: 'https://iconlogovector.com/uploads/images/2024/11/lg-672f6390ae1ce-Geometry-Dash.webp', description: 'Salta y esquiva los obstáculos al ritmo.', url: './GeometryDash/' },
+      { id: 'marcador', title: 'Marcador', category: 'Herramientas', accent: '#f97316', iconUrl: 'https://images.vexels.com/media/users/3/146858/isolated/preview/bc1e175617f4066c16d64f863e1c6ad4-icono-de-marcador-de-futbol.png', description: 'Tablero de puntuación y control de tiempo.', url: './Marcador/' },
+      { id: 'minecraft', title: 'Minecraft', category: 'Arcade', accent: '#84cc16', iconUrl: 'https://cdn.freebiesupply.com/logos/large/2x/minecraft-1-logo-png-transparent.png', description: 'Aventura y construcción en mundo abierto.', url: './Minecraft/' },
+      { id: 'power-point', title: 'Power Point', category: 'Productividad', accent: '#f97316', iconUrl: 'https://mailmeteor.com/logos/assets/PNG/Microsoft_Office_PowerPoint_Logo_512px.png', description: 'Creador y visor de presentaciones web.', url: './PowerPoint/' },
+      { id: 'rocket-league', title: 'Rocket League', category: 'Deportes', accent: '#2563eb', iconUrl: 'https://upload.wikimedia.org/wikipedia/commons/e/e0/Rocket_League_coverart.jpg', description: 'Fútbol arcade de alta velocidad con autos propulsados por cohetes.', url: './RocketLeague/' },
+      { id: 'school-party-craft', title: 'School Party Craft', category: 'Arcade', accent: '#84cc16', iconUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQelfdd1I8LvAsu13pFoW0EE31PeXhFXMUw96drzz2IOw&s=10', description: 'Divertido juego de bloques con temática escolar.', url: './SchoolPartyCraft/' },
+      { id: 'sistema-operativos', title: 'Sistema Operativos', category: 'Sistema', accent: '#2563eb', iconUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Windows_logo_-_2021.svg/960px-Windows_logo_-_2021.svg.png', description: 'Simulador de entorno de sistema operativo web.', url: './SistemaOperativos/' },
+      { id: 'traductor', title: 'Traductor', category: 'Herramientas', accent: '#2563eb', iconUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Google_Translate_logo.svg/1280px-Google_Translate_logo.svg.png', description: 'Traductor de texto rápido y eficiente.', url: './Traductor/' },
+      { id: 'volumen', title: 'Volumen', category: 'Cálculo', accent: '#f97316', iconUrl: 'https://cdn-icons-png.flaticon.com/512/2902/2902663.png', description: 'Calculadora de volumen y capacidad geométrica.', url: './Volumen/' },
+      { id: 'word', title: 'Word', category: 'Productividad', accent: '#2563eb', iconUrl: 'https://mailmeteor.com/logos/assets/PNG/Microsoft_Office_Word_Logo_512px.png', description: 'Procesador de textos web integrado.', url: './Word/' }
     ];
 
     let categoriaActiva = 'Todos';
-    let proyectoActual = null;
     let favoritos = JSON.parse(localStorage.getItem('novaplay_favoritos')) || [];
     let meGustas = JSON.parse(localStorage.getItem('novaplay_megustas')) || [];
+
+    function actualizarRelojNovaPlay() {
+      const ahora = new Date();
+      const dias = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+
+      const horas = String(ahora.getHours()).padStart(2, '0');
+      const minutos = String(ahora.getMinutes()).padStart(2, '0');
+      const segundos = String(ahora.getSeconds()).padStart(2, '0');
+
+      const diaNombre = dias[ahora.getDay()];
+      const diaNum = ahora.getDate();
+      const mesNum = ahora.getMonth() + 1;
+      const anioNum = ahora.getFullYear();
+
+      const elHora = document.getElementById('dato-hora');
+      const elDia = document.getElementById('dato-dia');
+      const elFecha = document.getElementById('dato-fecha');
+
+      if (elHora) elHora.textContent = `${horas}:${minutos}:${segundos}`;
+      if (elDia) elDia.textContent = diaNombre;
+      if (elFecha) elFecha.textContent = `${diaNum}/${mesNum}/${anioNum}`;
+    }
 
     function cambiarModoRendimiento(modo) {
       const cuerpo = document.getElementById('cuerpo-principal');
       const btnPc = document.getElementById('btn-modo-pc');
       const btnMovil = document.getElementById('btn-modo-movil');
-      const textoEstado = document.getElementById('texto-estado-modo');
-      const esBlanco = temaActual === 'blanco';
 
-      const activoClass = esBlanco
-        ? "py-2 px-3 rounded-xl text-xs font-bold bg-zinc-950 text-white shadow-sm transition"
-        : "py-2 px-3 rounded-xl text-xs font-bold bg-white text-zinc-950 shadow-sm transition";
-      const inactivoClass = esBlanco
-        ? "py-2 px-3 rounded-xl text-xs font-semibold bg-zinc-100 text-zinc-700 border border-zinc-300 transition"
-        : "py-2 px-3 rounded-xl text-xs font-semibold bg-zinc-900 text-zinc-400 border border-zinc-800 transition";
+      btnPc.classList.remove('activo-lima', 'activo-naranja', 'activo-azul');
+      btnMovil.classList.remove('activo-lima', 'activo-naranja', 'activo-azul');
 
       if (modo === 'pc') {
         cuerpo.classList.add('modo-pc-activo');
-        btnPc.className = activoClass;
-        btnMovil.className = inactivoClass;
-        textoEstado.textContent = "Modo PC (Animaciones ON)";
-        localStorage.setItem('novaplay_modo_rendimiento', 'pc');
+        btnPc.classList.add('activo-azul');
+        localStorage.setItem('portal_modo', 'pc');
       } else {
         cuerpo.classList.remove('modo-pc-activo');
-        btnMovil.className = activoClass;
-        btnPc.className = inactivoClass;
-        textoEstado.textContent = "Modo Móvil (Animaciones OFF)";
-        localStorage.setItem('novaplay_modo_rendimiento', 'movil');
+        btnMovil.classList.add('activo-naranja');
+        localStorage.setItem('portal_modo', 'movil');
       }
     }
 
-    function toggleSidebar() {
-      const sidebar = document.getElementById('sidebar-panel');
-      const overlay = document.getElementById('mobile-overlay');
-      const cerrado = sidebar.classList.contains('-translate-x-full');
-      if (cerrado) {
-        sidebar.classList.remove('-translate-x-full');
-        overlay.classList.remove('hidden');
+    function cambiarTema(clave) {
+      temaActual = clave === 'negro' ? 'negro' : 'blanco';
+      localStorage.setItem('portal_tema', temaActual);
+
+      const cuerpo = document.getElementById('cuerpo-principal');
+      const btnBlanco = document.getElementById('btn-tema-blanco');
+      const btnNegro = document.getElementById('btn-tema-negro');
+
+      btnBlanco.classList.remove('activo-lima', 'activo-naranja', 'activo-azul');
+      btnNegro.classList.remove('activo-lima', 'activo-naranja', 'activo-azul');
+
+      if (temaActual === 'negro') {
+        cuerpo.classList.add('tema-negro');
+        btnNegro.classList.add('activo-lima');
       } else {
-        sidebar.classList.add('-translate-x-full');
-        overlay.classList.add('hidden');
+        cuerpo.classList.remove('tema-negro');
+        btnBlanco.classList.add('activo-lima');
       }
-    }
 
-    function cerrarSidebarMobile() {
-      if (window.innerWidth < 768) {
-        document.getElementById('sidebar-panel').classList.add('-translate-x-full');
-        document.getElementById('mobile-overlay').classList.add('hidden');
-      }
+      renderizarCategorias();
+      renderizarProyectos();
     }
 
     function toggleFavorito(id, event) {
+      event.preventDefault();
       event.stopPropagation();
       favoritos = favoritos.includes(id) ? favoritos.filter(f => f !== id) : [...favoritos, id];
       localStorage.setItem('novaplay_favoritos', JSON.stringify(favoritos));
@@ -275,87 +534,21 @@
     }
 
     function toggleMeGusta(id, event) {
+      event.preventDefault();
       event.stopPropagation();
       meGustas = meGustas.includes(id) ? meGustas.filter(m => m !== id) : [...meGustas, id];
       localStorage.setItem('novaplay_megustas', JSON.stringify(meGustas));
       renderizarProyectos();
     }
 
-    function inicializar() {
-      const temaGuardado = localStorage.getItem('novaplay_tema_bn') || 'negro';
-      cambiarTema(temaGuardado, false);
-
-      const modoGuardado = localStorage.getItem('novaplay_modo_rendimiento');
-      if (modoGuardado) {
-        cambiarModoRendimiento(modoGuardado);
-      } else {
-        cambiarModoRendimiento(window.innerWidth < 768 ? 'movil' : 'pc');
-      }
-    }
-
-    function cambiarTema(clave, cerrarMenu = false) {
-      temaActual = clave === 'blanco' ? 'blanco' : 'negro';
-      localStorage.setItem('novaplay_tema_bn', temaActual);
-
-      const buscador = document.getElementById('buscador-principal');
-      const textoTemaActivo = document.getElementById('texto-tema-activo');
-      const btnBlanco = document.getElementById('btn-tema-blanco');
-      const btnNegro = document.getElementById('btn-tema-negro');
-      const cajaRendimiento = document.getElementById('caja-rendimiento');
-      const btnMenuMovil = document.getElementById('btn-menu-movil');
-      const iconoVacio = document.getElementById('icono-vacio');
-
-      if (temaActual === 'blanco') {
-        document.body.style.backgroundColor = '#f4f4f5';
-        document.body.style.color = '#09090b';
-        document.getElementById('sidebar-panel').style.cssText = 'background-color: #ffffff; color: #09090b; border-right: 1px solid #d4d4d8;';
-        document.getElementById('logo-header-box').style.cssText = 'background-color: #09090b; color: #ffffff;';
-        document.getElementById('barra-superior').style.cssText = 'background-color: #ffffff; color: #09090b; border-bottom: 1px solid #d4d4d8;';
-        document.getElementById('banner-badge').style.cssText = 'background-color: #09090b; color: #ffffff;';
-        document.getElementById('footer-principal').style.cssText = 'background-color: #ffffff; color: #3f3f46; border-top: 1px solid #d4d4d8;';
-        cajaRendimiento.className = "p-3.5 rounded-2xl border border-zinc-200 bg-zinc-50 space-y-2.5";
-        btnMenuMovil.className = "md:hidden px-3 py-2 rounded-xl bg-zinc-100 text-zinc-950 border border-zinc-300 text-xs font-bold";
-        iconoVacio.className = "w-14 h-14 rounded-2xl bg-zinc-200 text-zinc-900 flex items-center justify-center text-2xl mx-auto mb-3";
-        buscador.className = "w-full bg-white text-zinc-950 rounded-2xl pl-4 pr-9 py-2.5 text-xs focus:outline-none placeholder-zinc-500 font-medium border border-zinc-300 focus:border-zinc-950 transition";
-        btnBlanco.className = "p-3 rounded-xl text-xs font-bold bg-zinc-950 text-white border border-zinc-950 shadow-sm text-center transition";
-        btnNegro.className = "p-3 rounded-xl text-xs font-semibold bg-zinc-100 text-zinc-700 border border-zinc-300 text-center transition";
-        textoTemaActivo.textContent = "Blanco";
-      } else {
-        document.body.style.backgroundColor = '#09090b';
-        document.body.style.color = '#fafafa';
-        document.getElementById('sidebar-panel').style.cssText = 'background-color: #000000; color: #fafafa; border-right: 1px solid #27272a;';
-        document.getElementById('logo-header-box').style.cssText = 'background-color: #ffffff; color: #09090b;';
-        document.getElementById('barra-superior').style.cssText = 'background-color: #000000; color: #fafafa; border-bottom: 1px solid #27272a;';
-        document.getElementById('banner-badge').style.cssText = 'background-color: #ffffff; color: #09090b;';
-        document.getElementById('footer-principal').style.cssText = 'background-color: #000000; color: #a1a1aa; border-top: 1px solid #27272a;';
-        cajaRendimiento.className = "p-3.5 rounded-2xl border border-zinc-800 bg-zinc-950 space-y-2.5";
-        btnMenuMovil.className = "md:hidden px-3 py-2 rounded-xl bg-zinc-900 text-white border border-zinc-700 text-xs font-bold";
-        iconoVacio.className = "w-14 h-14 rounded-2xl bg-zinc-900 text-zinc-200 flex items-center justify-center text-2xl mx-auto mb-3";
-        buscador.className = "w-full bg-zinc-900 text-white rounded-2xl pl-4 pr-9 py-2.5 text-xs focus:outline-none placeholder-zinc-500 font-medium border border-zinc-800 focus:border-zinc-500 transition";
-        btnNegro.className = "p-3 rounded-xl text-xs font-bold bg-white text-zinc-950 border border-white shadow-sm text-center transition";
-        btnBlanco.className = "p-3 rounded-xl text-xs font-semibold bg-zinc-900 text-zinc-400 border border-zinc-800 text-center transition";
-        textoTemaActivo.textContent = "Negro";
-      }
-
-      const modoActual = localStorage.getItem('novaplay_modo_rendimiento') || (window.innerWidth < 768 ? 'movil' : 'pc');
-      cambiarModoRendimiento(modoActual);
-
-      renderizarCategorias();
-      renderizarProyectos();
-      if (cerrarMenu) cerrarSidebarMobile();
-    }
-
     function renderizarCategorias() {
       const barra = document.getElementById('barra-categorias');
       const categorias = ['Todos', '⭐ Favoritos', ...new Set(LISTA_PROYECTOS.map(p => p.category).filter(Boolean))];
-      const esBlanco = temaActual === 'blanco';
 
       barra.innerHTML = categorias.map(cat => {
         const activa = cat === categoriaActiva;
-        const btnClass = activa
-          ? (esBlanco ? 'bg-zinc-950 text-white font-bold shadow-sm' : 'bg-white text-zinc-950 font-bold shadow-sm')
-          : (esBlanco ? 'bg-white text-zinc-700 border border-zinc-300 hover:bg-zinc-100' : 'bg-zinc-900 text-zinc-300 border border-zinc-800 hover:bg-zinc-800');
-        return `<button onclick="seleccionarCategoria('${cat}')" class="px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all shrink-0 ${btnClass}">${cat}</button>`;
+        const claseExtra = activa ? 'activo-azul' : '';
+        return `<button type="button" onclick="seleccionarCategoria('${cat}')" class="btn-ajustes border px-3.5 py-1.5 rounded-xl text-xs font-extrabold whitespace-nowrap shrink-0 ${claseExtra}">${cat}</button>`;
       }).join('');
     }
 
@@ -371,7 +564,6 @@
       const contador = document.getElementById('contador-proyectos');
       const inputBusqueda = document.getElementById('buscador-principal');
       const textoBusqueda = (inputBusqueda ? inputBusqueda.value : '').toLowerCase().trim();
-      const esBlanco = temaActual === 'blanco';
 
       const filtrados = LISTA_PROYECTOS.filter(proj => {
         const coincideCategoria = categoriaActiva === '⭐ Favoritos'
@@ -382,7 +574,9 @@
         return coincideCategoria && coincideTexto;
       });
 
-      contador.textContent = `${filtrados.length} ${filtrados.length === 1 ? 'elemento disponible' : 'elementos disponibles'}`;
+      if (contador) {
+        contador.textContent = `${filtrados.length} ${filtrados.length === 1 ? 'elemento disponible' : 'elementos disponibles'}`;
+      }
 
       if (filtrados.length === 0) {
         grid.innerHTML = '';
@@ -392,86 +586,70 @@
 
       vacio.classList.add('hidden');
 
-      const textColorTitle = esBlanco ? 'text-zinc-950' : 'text-zinc-50';
-      const textColorDesc = esBlanco ? 'text-zinc-600' : 'text-zinc-400';
-      const cardStyle = esBlanco
-        ? 'background-color: #ffffff; border: 1px solid #d4d4d8;'
-        : 'background-color: #111114; border: 1px solid #27272a;';
-      const btnStyle = esBlanco
-        ? 'background-color: #09090b; color: #ffffff;'
-        : 'background-color: #ffffff; color: #09090b;';
-
       grid.innerHTML = filtrados.map(proj => {
-        const iconoHtml = proj.iconUrl
-          ? `<img src="${proj.iconUrl}" alt="${proj.title}" class="w-9 h-9 object-contain rounded-xl" />`
-          : `<span>${proj.icon || '🚀'}</span>`;
         const esFavorito = favoritos.includes(proj.id);
         const tieneMeGusta = meGustas.includes(proj.id);
-        const iconBoxClass = esBlanco ? 'bg-zinc-100 border-zinc-200' : 'bg-zinc-950 border-zinc-800';
-        const actionBtnClass = esBlanco ? 'bg-zinc-100 border-zinc-300 hover:bg-zinc-200' : 'bg-zinc-900 border-zinc-800 hover:bg-zinc-800';
-        const badgeCatClass = esBlanco ? 'bg-zinc-100 text-zinc-700 border-zinc-300' : 'bg-zinc-900 text-zinc-300 border-zinc-800';
-        const linkBtnClass = esBlanco ? 'bg-zinc-100 text-zinc-800 border-zinc-300 hover:bg-zinc-200' : 'bg-zinc-900 text-zinc-200 border-zinc-800 hover:bg-zinc-800';
+        const bordeColor = proj.accent || '#2563eb';
 
         return `
-          <article class="app-card rounded-3xl p-5 flex flex-col justify-between relative overflow-hidden" style="${cardStyle}">
-            <div>
-              <div class="flex items-start justify-between gap-2 mb-4">
+          <article class="tarjeta-lista rounded-2xl p-5 border border-l-4 flex flex-col justify-between gap-4" style="border-left-color: ${bordeColor};">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2">
-                  <div class="icon-box w-11 h-11 sm:w-12 sm:h-12 rounded-2xl ${iconBoxClass} border flex items-center justify-center text-xl overflow-hidden p-1.5 shrink-0">${iconoHtml}</div>
-                  <button onclick="toggleFavorito('${proj.id}', event)" title="Favorito" class="w-9 h-9 rounded-xl ${actionBtnClass} border flex items-center justify-center text-sm transition">${esFavorito ? '⭐' : '☆'}</button>
-                  <button onclick="toggleMeGusta('${proj.id}', event)" title="Me Gusta" class="w-9 h-9 rounded-xl ${actionBtnClass} border flex items-center justify-center text-sm transition">${tieneMeGusta ? '❤️' : '🤍'}</button>
+                  <div class="icono-lista w-12 h-12 rounded-xl border flex items-center justify-center overflow-hidden p-1.5 shrink-0" style="border-color: var(--borde); background-color: var(--bg-boton);">
+                    <img
+                      src="${proj.iconUrl}"
+                      alt="${proj.title}"
+                      class="w-full h-full object-contain rounded-lg"
+                      onerror="this.style.display='none'; this.parentElement.textContent='▶';"
+                    />
+                  </div>
+                  <button type="button" onclick="toggleFavorito('${proj.id}', event)" title="Favorito" class="btn-ajustes w-9 h-9 rounded-xl border flex items-center justify-center text-sm">${esFavorito ? '⭐' : '☆'}</button>
+                  <button type="button" onclick="toggleMeGusta('${proj.id}', event)" title="Me Gusta" class="btn-ajustes w-9 h-9 rounded-xl border flex items-center justify-center text-sm">${tieneMeGusta ? '❤️' : '🤍'}</button>
                 </div>
-                <span class="text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider border ${badgeCatClass}">${proj.category || 'General'}</span>
+                <span class="text-[10px] font-extrabold px-2.5 py-1 rounded-md uppercase tracking-wider border" style="border-color: var(--borde); background-color: var(--bg-boton);">
+                  ${proj.category || 'General'}
+                </span>
               </div>
-              <h3 class="text-base font-extrabold ${textColorTitle} mb-1 tracking-tight">${proj.title}</h3>
-              <p class="text-xs ${textColorDesc} leading-relaxed mb-5 line-clamp-2">${proj.description || 'Haz clic para abrir.'}</p>
+
+              <div>
+                <h3 class="text-base sm:text-lg font-extrabold tracking-tight">${proj.title}</h3>
+                <p class="text-xs texto-suave leading-relaxed mt-1">${proj.description || 'Haz clic para abrir.'}</p>
+              </div>
             </div>
-            <div class="flex items-center gap-2 pt-3.5 border-t ${esBlanco ? 'border-zinc-200' : 'border-zinc-800'}">
-              <button onclick="abrirProyecto('${proj.id}')" class="flex-1 py-2.5 px-4 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 tracking-wider uppercase transition" style="${btnStyle}">▶ ABRIR</button>
-              <a href="${proj.url}" target="_blank" rel="noopener noreferrer" title="Abrir en pestaña nueva" class="p-2.5 rounded-xl ${linkBtnClass} text-xs border transition">↗</a>
+
+            <div class="flex items-center gap-2 pt-3 border-t" style="border-color: var(--borde);">
+              <a
+                href="${proj.url}"
+                class="flecha-entrar flex-1 py-2.5 px-4 rounded-xl font-extrabold text-xs flex items-center justify-center gap-1.5 tracking-wider uppercase bg-[#2563eb] text-white"
+              >
+                <span>▶ Abrir</span>
+              </a>
+              <a
+                href="${proj.url}"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Abrir en pestaña nueva"
+                class="btn-ajustes py-2.5 px-3 rounded-xl text-xs font-extrabold border"
+              >
+                ↗
+              </a>
             </div>
           </article>
         `;
       }).join('');
     }
 
-    function abrirProyecto(id) {
-      const proj = LISTA_PROYECTOS.find(p => p.id === id);
-      if (!proj) return;
-      proyectoActual = proj;
-      const visorIcono = document.getElementById('visor-icono');
-      visorIcono.innerHTML = proj.iconUrl
-        ? `<img src="${proj.iconUrl}" class="w-6 h-6 object-contain rounded-lg inline-block" />`
-        : (proj.icon || '💻');
-      document.getElementById('visor-titulo').textContent = proj.title;
-      document.getElementById('visor-categoria').textContent = proj.category || 'General';
-      document.getElementById('btn-nueva-pestana').href = proj.url;
-      document.getElementById('frame-proyecto').src = proj.url;
+    (function inicializar() {
+      const temaGuardado = localStorage.getItem('portal_tema') || 'blanco';
+      cambiarTema(temaGuardado);
 
-      const visor = document.getElementById('seccion-visor');
-      visor.classList.remove('hidden');
-      visor.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+      const modoGuardado = localStorage.getItem('portal_modo') || (window.innerWidth < 768 ? 'movil' : 'pc');
+      cambiarModoRendimiento(modoGuardado);
 
-    function cerrarVisor() {
-      document.getElementById('seccion-visor').classList.add('hidden');
-      document.getElementById('frame-proyecto').src = 'about:blank';
-      proyectoActual = null;
-    }
-
-    function reiniciarProyecto() {
-      if (proyectoActual) {
-        document.getElementById('frame-proyecto').src = proyectoActual.url;
-      }
-    }
-
-    function pantallaCompleta() {
-      const contenedor = document.getElementById('contenedor-iframe');
-      if (contenedor.requestFullscreen) contenedor.requestFullscreen();
-      else if (contenedor.webkitRequestFullscreen) contenedor.webkitRequestFullscreen();
-    }
-
-    inicializar();
+      actualizarRelojNovaPlay();
+      setInterval(actualizarRelojNovaPlay, 1000);
+    })();
   </script>
 </body>
 </html>
