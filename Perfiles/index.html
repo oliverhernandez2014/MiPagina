@@ -2,94 +2,415 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Perfiles | N3xx-us</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Perfiles</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
+    :root {
+      --c-lima: #84cc16;
+      --c-naranja: #f97316;
+      --c-azul: #2563eb;
+      --bg-base: #f4f6fa;
+      --bg-imagen: url('../1.png');
+      --velo-fondo: rgba(244, 246, 250, 0.55);
+      --bg-superficie: rgba(255, 255, 255, 0.9);
+      --bg-tarjeta: rgba(255, 255, 255, 0.92);
+      --bg-boton: #e9edf3;
+      --borde: #cfd6e2;
+      --texto: #0f172a;
+      --texto-suave: #475569;
+    }
+
+    body.tema-negro {
+      --bg-base: #090a0e;
+      --bg-imagen: url('../2.png');
+      --velo-fondo: rgba(9, 10, 14, 0.6);
+      --bg-superficie: rgba(17, 20, 28, 0.9);
+      --bg-tarjeta: rgba(22, 26, 36, 0.92);
+      --bg-boton: #1e2433;
+      --borde: #2b3347;
+      --texto: #f8fafc;
+      --texto-suave: #cbd5e1;
+    }
+
     body {
+      background-color: var(--bg-base);
+      background-image: linear-gradient(var(--velo-fondo), var(--velo-fondo)), var(--bg-imagen);
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: var(--texto);
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: #09090b;
-      color: #ffffff;
       overflow-x: hidden;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    .tarjeta-red {
-      background-color: #121215;
-      box-shadow: 0 18px 36px -14px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.09);
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, background-color 0.2s ease;
+    .superficie {
+      background-color: var(--bg-superficie);
+      border-color: var(--borde);
     }
 
-    .tarjeta-red:hover {
-      transform: translateY(-3px);
-      background-color: #17171b;
+    .tarjeta-lista {
+      position: relative;
+      overflow: hidden;
+      background-color: var(--bg-tarjeta);
+      border-color: var(--borde);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .icono-lista,
+    .flecha-entrar,
+    .badge-pulso,
+    .firma-animada,
+    .bola-verde-animada {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .bola-verde-animada {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border-radius: 9999px;
+      background-color: #4ade80;
+      box-shadow: 0 0 8px rgba(74, 222, 128, 0.85), 0 0 16px rgba(74, 222, 128, 0.5);
+      vertical-align: middle;
+    }
+
+    .texto-suave {
+      color: var(--texto-suave);
+    }
+
+    .btn-ajustes {
+      background-color: var(--bg-boton);
+      border-color: var(--borde);
+      color: var(--texto);
+      transition: transform 0.18s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-ajustes.activo-lima {
+      background-color: var(--c-lima);
+      border-color: var(--c-lima);
+      color: #090d03;
+    }
+
+    .btn-ajustes.activo-naranja {
+      background-color: var(--c-naranja);
+      border-color: var(--c-naranja);
+      color: #140801;
+    }
+
+    .btn-ajustes.activo-azul {
+      background-color: var(--c-azul);
+      border-color: var(--c-azul);
+      color: #ffffff;
     }
 
     .btn-accion {
       transition: transform 0.14s ease, filter 0.16s ease, background-color 0.16s ease;
     }
 
-    .btn-accion:hover {
-      filter: brightness(1.08);
-      transform: translateY(-1px);
-    }
-
     .btn-accion:active {
       transform: scale(0.98);
     }
+
+    /* ============================================================
+       ANIMACIONES EXCLUSIVAS PARA MODO PC
+       ============================================================ */
+    @keyframes pcFondoPaneo {
+      0% {
+        background-position: 0% 25%;
+        background-size: 100% 100%;
+      }
+      50% {
+        background-position: 100% 75%;
+        background-size: 108% 108%;
+      }
+      100% {
+        background-position: 0% 25%;
+        background-size: 100% 100%;
+      }
+    }
+
+    @keyframes pcBajarHeader {
+      0% {
+        opacity: 0;
+        transform: translateY(-22px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pcBarraPulso {
+      0%, 100% {
+        transform: translateY(0px);
+        box-shadow: 0 4px 18px rgba(37, 99, 235, 0.16);
+      }
+      50% {
+        transform: translateY(2px);
+        box-shadow: 0 8px 26px rgba(132, 204, 22, 0.22);
+      }
+    }
+
+    @keyframes pcLineaBarra {
+      0% {
+        transform: translateX(-100%);
+      }
+      100% {
+        transform: translateX(220%);
+      }
+    }
+
+    @keyframes pcSubirCascada {
+      0% {
+        opacity: 0;
+        transform: translateY(28px) scale(0.97);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes pcFlotarBienvenida {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-6px);
+      }
+    }
+
+    @keyframes pcBarridoBrillo {
+      0% {
+        transform: translateX(-140%) skewX(-22deg);
+      }
+      100% {
+        transform: translateX(260%) skewX(-22deg);
+      }
+    }
+
+    @keyframes pcPulsoSuave {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.06);
+      }
+    }
+
+    @keyframes pcBamboleoIcono {
+      0%, 100% {
+        transform: rotate(0deg) scale(1);
+      }
+      25% {
+        transform: rotate(-7deg) scale(1.08);
+      }
+      75% {
+        transform: rotate(7deg) scale(1.08);
+      }
+    }
+
+    @keyframes pcBolaVerdeAlumbra {
+      0%, 100% {
+        transform: scale(1);
+        background-color: #4ade80;
+        box-shadow: 0 0 8px rgba(74, 222, 128, 0.8), 0 0 18px rgba(74, 222, 128, 0.5);
+      }
+      50% {
+        transform: scale(1.32);
+        background-color: #86efac;
+        box-shadow: 0 0 16px rgba(74, 222, 128, 1), 0 0 32px rgba(74, 222, 128, 0.9);
+      }
+    }
+
+    body.modo-pc-activo {
+      animation: pcFondoPaneo 24s ease-in-out infinite;
+    }
+
+    body.modo-pc-activo #header-principal {
+      overflow: hidden;
+      animation:
+        pcBajarHeader 0.55s cubic-bezier(0.22, 1, 0.36, 1) both,
+        pcBarraPulso 3.8s ease-in-out 0.6s infinite;
+    }
+
+    body.modo-pc-activo #header-principal::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 45%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--c-lima), var(--c-azul), var(--c-naranja));
+      animation: pcLineaBarra 3.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    body.modo-pc-activo #seccion-encabezado {
+      animation:
+        pcSubirCascada 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both,
+        pcFlotarBienvenida 5.5s ease-in-out 0.8s infinite;
+    }
+
+    body.modo-pc-activo .tarjeta-lista::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.18),
+        transparent
+      );
+      transform: translateX(-140%) skewX(-22deg);
+      pointer-events: none;
+    }
+
+    body.modo-pc-activo .tarjeta-lista:hover {
+      transform: translateY(-4px) scale(1.012);
+    }
+
+    body.modo-pc-activo .tarjeta-lista:hover::after {
+      animation: pcBarridoBrillo 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    body.modo-pc-activo .tarjeta-lista:hover .icono-lista {
+      animation: pcBamboleoIcono 0.65s ease-in-out infinite;
+    }
+
+    body.modo-pc-activo .tarjeta-lista:hover .flecha-entrar {
+      transform: translateX(4px) scale(1.05);
+    }
+
+    body.modo-pc-activo .bola-verde-animada {
+      animation: pcBolaVerdeAlumbra 1.5s ease-in-out infinite;
+    }
+
+    body.modo-pc-activo .badge-pulso {
+      animation: pcPulsoSuave 2.4s ease-in-out infinite;
+    }
+
+    body.modo-pc-activo .firma-animada {
+      animation: pcPulsoSuave 3.2s ease-in-out infinite;
+    }
+
+    body.modo-pc-activo .btn-ajustes:hover,
+    body.modo-pc-activo .btn-accion:hover {
+      transform: translateY(-2px) scale(1.03);
+    }
+
+    body.modo-pc-activo .btn-ajustes:active {
+      transform: scale(0.95);
+    }
+
+    /* En modo móvil, todo queda estático y limpio */
+    body:not(.modo-pc-activo),
+    body:not(.modo-pc-activo) * {
+      animation: none !important;
+    }
   </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased">
+<body id="cuerpo-principal" class="modo-pc-activo min-h-screen flex flex-col antialiased">
 
-  <!-- BARRA SUPERIOR -->
-  <header class="w-full bg-black border-b border-zinc-800 px-4 sm:px-8 h-12 flex items-center justify-between sticky top-0 z-30">
-    <a href="./" class="flex items-center gap-2.5 font-extrabold text-base sm:text-lg tracking-tight hover:opacity-90 transition">
-      <span class="w-6 h-6 rounded bg-white text-zinc-950 flex items-center justify-center text-xs font-black">👤</span>
-      <span>Perfiles • N3xx-us</span>
-    </a>
+  <!-- BARRA SUPERIOR HORIZONTAL -->
+  <header id="header-principal" class="superficie border-b sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
 
-    <a href="../" class="px-3 py-1 rounded bg-zinc-900 hover:bg-zinc-800 text-zinc-200 text-xs font-bold border border-zinc-700 transition">
-      ← Inicio
-    </a>
+      <!-- LOGO Y NOMBRE -->
+      <div class="flex items-center gap-3">
+        <a href="./" class="flex items-center gap-3 group">
+          <div class="icono-lista w-10 h-10 rounded-xl bg-[#84cc16] text-[#090d03] flex items-center justify-center font-black text-base overflow-hidden p-0.5 shrink-0">
+            <img
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjVbpMLrxokI1h8S1JUfs3IRxk1nWJu_rhUzZLuF-oHQ&s=10.png"
+              alt="Perfiles N3xx-us"
+              class="w-full h-full object-cover rounded-lg"
+              onerror="this.style.display='none'; this.parentElement.textContent='PF';"
+            />
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-none">PERFILES</h1>
+            <span class="text-[11px] font-semibold texto-suave">N3xx-us • Comunidad</span>
+          </div>
+        </a>
+        <a href="../" class="btn-ajustes border px-3 py-1.5 rounded-xl text-xs font-extrabold">
+          ← Inicio
+        </a>
+      </div>
+
+      <!-- CONTROLES HORIZONTALES DE TEMA Y RENDIMIENTO -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="btn-tema-blanco" type="button" onclick="cambiarTema('blanco')" class="btn-ajustes border px-3 py-1.5 rounded-xl text-xs font-extrabold">
+          ⬜ Blanco
+        </button>
+        <button id="btn-tema-negro" type="button" onclick="cambiarTema('negro')" class="btn-ajustes border px-3 py-1.5 rounded-xl text-xs font-extrabold">
+          ⬛ Negro
+        </button>
+        <button id="btn-modo-pc" type="button" onclick="cambiarModoRendimiento('pc')" class="btn-ajustes border px-3 py-1.5 rounded-xl text-xs font-extrabold">
+          💻 Modo PC
+        </button>
+        <button id="btn-modo-movil" type="button" onclick="cambiarModoRendimiento('movil')" class="btn-ajustes border px-3 py-1.5 rounded-xl text-xs font-extrabold">
+          📱 Móvil
+        </button>
+      </div>
+
+    </div>
   </header>
 
   <!-- CONTENIDO PRINCIPAL -->
-  <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 flex flex-col justify-center space-y-8">
+  <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-7 sm:py-9 flex-1 space-y-6">
 
-    <!-- ENCABEZADO -->
-    <div class="text-center space-y-2 max-w-xl mx-auto">
-      <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded bg-white text-zinc-950">
-        Canales y Comunidad
-      </span>
-      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Perfiles de N3xx-us</h1>
-      <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+    <!-- ENCABEZADO CON HORA, DÍA Y FECHA -->
+    <section id="seccion-encabezado" class="tarjeta-lista rounded-2xl p-5 sm:p-6 border border-l-4 border-l-[#84cc16] space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="badge-pulso inline-block px-2.5 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-[#84cc16] text-[#090d03]">
+            Canales y Comunidad
+          </span>
+          <span class="badge-pulso inline-block px-2.5 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-[#2563eb] text-white">
+            Perfiles
+          </span>
+        </div>
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-bold">
+          <span><strong class="text-[#2563eb]">Hora:</strong> <span id="dato-hora">--:--:--</span></span>
+          <span><strong class="text-[#f97316]">Día:</strong> <span id="dato-dia">---</span></span>
+          <span><strong class="text-[#84cc16]">Fecha:</strong> <span id="dato-fecha">--/--/----</span></span>
+        </div>
+      </div>
+
+      <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Perfiles de N3xx-us</h2>
+      <p class="text-xs sm:text-sm leading-relaxed texto-suave">
         Sigue los videos, únete al servidor de Discord, mira los directos y visita los perfiles de Bloxd.io, Chess.com y Scratch.
       </p>
-    </div>
+    </section>
 
     <!-- TARJETAS DE PERFILES -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
 
       <!-- YOUTUBE -->
-      <article class="tarjeta-red rounded-2xl p-5 flex flex-col justify-between gap-5">
+      <article class="tarjeta-lista rounded-2xl p-5 border border-l-4 border-l-[#ef4444] flex flex-col justify-between gap-5">
         <div class="space-y-4">
           <div class="flex items-center justify-between">
             <img
               src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcROhtNZt_jSMz1HD-AJGLfgGUpNWqWNi8FBkfRb6Vpc3Q&s=10.png"
               alt="YouTube N3xx-us"
-              class="w-12 h-12 rounded-xl object-cover border border-white/15 shrink-0"
+              class="icono-lista w-12 h-12 rounded-xl object-cover border shrink-0"
+              style="border-color: var(--borde);"
             />
-            <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-red-500/15 text-red-300 border border-red-400/25">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-red-500/15 text-red-500 border border-red-400/30">
               YouTube
             </span>
           </div>
 
           <div>
-            <h2 class="text-lg font-extrabold tracking-tight">@N3xx-us</h2>
-            <p class="text-xs text-zinc-400 mt-1 leading-relaxed">
+            <h3 class="text-lg font-extrabold tracking-tight">@N3xx-us</h3>
+            <p class="text-xs texto-suave mt-1 leading-relaxed">
               Videos, gameplays, clips y contenido del canal oficial.
             </p>
           </div>
@@ -100,15 +421,16 @@
             href="https://www.youtube.com/@N3xx-us"
             target="_blank"
             rel="noopener noreferrer"
-            class="btn-accion w-full py-2.5 px-3.5 rounded-xl bg-white text-zinc-950 font-bold text-xs flex items-center justify-center gap-1.5"
+            class="flecha-entrar btn-accion w-full py-2.5 px-3.5 rounded-xl bg-[#2563eb] text-white font-bold text-xs flex items-center justify-center gap-1.5"
           >
             <span>Abrir YouTube</span>
             <span>↗</span>
           </a>
           <button
             id="btn-copy-yt"
+            type="button"
             onclick="copiarLink('https://www.youtube.com/@N3xx-us', 'btn-copy-yt')"
-            class="btn-accion w-full py-2 px-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-300 font-semibold text-xs border border-zinc-800"
+            class="btn-ajustes btn-accion w-full py-2 px-3 rounded-xl font-semibold text-xs border"
           >
             📋 Copiar enlace
           </button>
@@ -116,22 +438,23 @@
       </article>
 
       <!-- DISCORD -->
-      <article class="tarjeta-red rounded-2xl p-5 flex flex-col justify-between gap-5">
+      <article class="tarjeta-lista rounded-2xl p-5 border border-l-4 border-l-[#6366f1] flex flex-col justify-between gap-5">
         <div class="space-y-4">
           <div class="flex items-center justify-between">
             <img
               src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT5ygBSShwpN_CFMYLRvIh-OzKP5VkIs854LszXC0ItsQ&s=10.png"
               alt="Discord N3xx-us"
-              class="w-12 h-12 rounded-xl object-cover border border-white/15 shrink-0"
+              class="icono-lista w-12 h-12 rounded-xl object-cover border shrink-0"
+              style="border-color: var(--borde);"
             />
-            <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-300 border border-indigo-400/25">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-500 border border-indigo-400/30">
               Discord
             </span>
           </div>
 
           <div>
-            <h2 class="text-lg font-extrabold tracking-tight">Comunidad Discord</h2>
-            <p class="text-xs text-zinc-400 mt-1 leading-relaxed">
+            <h3 class="text-lg font-extrabold tracking-tight">Comunidad Discord</h3>
+            <p class="text-xs texto-suave mt-1 leading-relaxed">
               Charla con la comunidad, avisos de partidas y novedades de los servidores.
             </p>
           </div>
@@ -142,15 +465,16 @@
             href="https://discord.gg/VDQm3DJGQB"
             target="_blank"
             rel="noopener noreferrer"
-            class="btn-accion w-full py-2.5 px-3.5 rounded-xl bg-white text-zinc-950 font-bold text-xs flex items-center justify-center gap-1.5"
+            class="flecha-entrar btn-accion w-full py-2.5 px-3.5 rounded-xl bg-[#2563eb] text-white font-bold text-xs flex items-center justify-center gap-1.5"
           >
             <span>Unirse a Discord</span>
             <span>↗</span>
           </a>
           <button
             id="btn-copy-dc"
+            type="button"
             onclick="copiarLink('https://discord.gg/VDQm3DJGQB', 'btn-copy-dc')"
-            class="btn-accion w-full py-2 px-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-300 font-semibold text-xs border border-zinc-800"
+            class="btn-ajustes btn-accion w-full py-2 px-3 rounded-xl font-semibold text-xs border"
           >
             📋 Copiar invitación
           </button>
@@ -158,22 +482,23 @@
       </article>
 
       <!-- TWITCH -->
-      <article class="tarjeta-red rounded-2xl p-5 flex flex-col justify-between gap-5">
+      <article class="tarjeta-lista rounded-2xl p-5 border border-l-4 border-l-[#a855f7] flex flex-col justify-between gap-5">
         <div class="space-y-4">
           <div class="flex items-center justify-between">
             <img
               src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQyGjEw-3ZuJzS7y_8U4TVDrtJFB48yLFAA0nS1IGW-VQ&s=10.png"
               alt="Twitch n3xx_us"
-              class="w-12 h-12 rounded-xl object-cover border border-white/15 shrink-0"
+              class="icono-lista w-12 h-12 rounded-xl object-cover border shrink-0"
+              style="border-color: var(--borde);"
             />
-            <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-purple-500/15 text-purple-300 border border-purple-400/25">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-purple-500/15 text-purple-500 border border-purple-400/30">
               Twitch
             </span>
           </div>
 
           <div>
-            <h2 class="text-lg font-extrabold tracking-tight">n3xx_us</h2>
-            <p class="text-xs text-zinc-400 mt-1 leading-relaxed">
+            <h3 class="text-lg font-extrabold tracking-tight">n3xx_us</h3>
+            <p class="text-xs texto-suave mt-1 leading-relaxed">
               Directos en vivo, partidas con seguidores y sesiones especiales.
             </p>
           </div>
@@ -184,15 +509,16 @@
             href="https://www.twitch.tv/n3xx_us"
             target="_blank"
             rel="noopener noreferrer"
-            class="btn-accion w-full py-2.5 px-3.5 rounded-xl bg-white text-zinc-950 font-bold text-xs flex items-center justify-center gap-1.5"
+            class="flecha-entrar btn-accion w-full py-2.5 px-3.5 rounded-xl bg-[#2563eb] text-white font-bold text-xs flex items-center justify-center gap-1.5"
           >
             <span>Ver en Twitch</span>
             <span>↗</span>
           </a>
           <button
             id="btn-copy-tw"
+            type="button"
             onclick="copiarLink('https://www.twitch.tv/n3xx_us', 'btn-copy-tw')"
-            class="btn-accion w-full py-2 px-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-300 font-semibold text-xs border border-zinc-800"
+            class="btn-ajustes btn-accion w-full py-2 px-3 rounded-xl font-semibold text-xs border"
           >
             📋 Copiar canal
           </button>
@@ -200,22 +526,23 @@
       </article>
 
       <!-- BLOXD.IO -->
-      <article class="tarjeta-red rounded-2xl p-5 flex flex-col justify-between gap-5">
+      <article class="tarjeta-lista rounded-2xl p-5 border border-l-4 border-l-[#06b6d4] flex flex-col justify-between gap-5">
         <div class="space-y-4">
           <div class="flex items-center justify-between">
             <img
               src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcReHwvx9Yk32KokO_IYD6pUr54VbKR9dEPngw3fBg7cbA&s=10.png"
               alt="Bloxd.io N3xxs-US"
-              class="w-12 h-12 rounded-xl object-cover border border-white/15 shrink-0"
+              class="icono-lista w-12 h-12 rounded-xl object-cover border shrink-0"
+              style="border-color: var(--borde);"
             />
-            <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-400/25">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-500 border border-cyan-400/30">
               Bloxd.io
             </span>
           </div>
 
           <div>
-            <h2 class="text-lg font-extrabold tracking-tight">N3xxs-US</h2>
-            <p class="text-xs text-zinc-400 mt-1 leading-relaxed">
+            <h3 class="text-lg font-extrabold tracking-tight">N3xxs-US</h3>
+            <p class="text-xs texto-suave mt-1 leading-relaxed">
               Perfil oficial de jugador en Bloxd.io para revisar estadísticas y partidas.
             </p>
           </div>
@@ -226,15 +553,16 @@
             href="https://bloxd.io/player/1784627/N3xxs-US"
             target="_blank"
             rel="noopener noreferrer"
-            class="btn-accion w-full py-2.5 px-3.5 rounded-xl bg-white text-zinc-950 font-bold text-xs flex items-center justify-center gap-1.5"
+            class="flecha-entrar btn-accion w-full py-2.5 px-3.5 rounded-xl bg-[#84cc16] text-[#090d03] font-extrabold text-xs flex items-center justify-center gap-1.5"
           >
             <span>Ver en Bloxd.io</span>
             <span>↗</span>
           </a>
           <button
             id="btn-copy-bx"
+            type="button"
             onclick="copiarLink('https://bloxd.io/player/1784627/N3xxs-US', 'btn-copy-bx')"
-            class="btn-accion w-full py-2 px-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-300 font-semibold text-xs border border-zinc-800"
+            class="btn-ajustes btn-accion w-full py-2 px-3 rounded-xl font-semibold text-xs border"
           >
             📋 Copiar perfil
           </button>
@@ -242,22 +570,23 @@
       </article>
 
       <!-- CHESS.COM -->
-      <article class="tarjeta-red rounded-2xl p-5 flex flex-col justify-between gap-5">
+      <article class="tarjeta-lista rounded-2xl p-5 border border-l-4 border-l-[#10b981] flex flex-col justify-between gap-5">
         <div class="space-y-4">
           <div class="flex items-center justify-between">
             <img
               src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRa1HGD8VXctQ2oV47vj27LVuG2D2O2ckQMkcerglQSAQ&s=10.png"
               alt="Chess.com n3xx_us"
-              class="w-12 h-12 rounded-xl object-cover border border-white/15 shrink-0"
+              class="icono-lista w-12 h-12 rounded-xl object-cover border shrink-0"
+              style="border-color: var(--borde);"
             />
-            <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-400/25">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-500 border border-emerald-400/30">
               Chess.com
             </span>
           </div>
 
           <div>
-            <h2 class="text-lg font-extrabold tracking-tight">n3xx_us</h2>
-            <p class="text-xs text-zinc-400 mt-1 leading-relaxed">
+            <h3 class="text-lg font-extrabold tracking-tight">n3xx_us</h3>
+            <p class="text-xs texto-suave mt-1 leading-relaxed">
               Perfil de ajedrez en Chess.com para jugar partidas y revisar el historial.
             </p>
           </div>
@@ -268,15 +597,16 @@
             href="https://www.chess.com/member/n3xx_us"
             target="_blank"
             rel="noopener noreferrer"
-            class="btn-accion w-full py-2.5 px-3.5 rounded-xl bg-white text-zinc-950 font-bold text-xs flex items-center justify-center gap-1.5"
+            class="flecha-entrar btn-accion w-full py-2.5 px-3.5 rounded-xl bg-[#84cc16] text-[#090d03] font-extrabold text-xs flex items-center justify-center gap-1.5"
           >
             <span>Ver en Chess.com</span>
             <span>↗</span>
           </a>
           <button
             id="btn-copy-ch"
+            type="button"
             onclick="copiarLink('https://www.chess.com/member/n3xx_us', 'btn-copy-ch')"
-            class="btn-accion w-full py-2 px-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-300 font-semibold text-xs border border-zinc-800"
+            class="btn-ajustes btn-accion w-full py-2 px-3 rounded-xl font-semibold text-xs border"
           >
             📋 Copiar perfil
           </button>
@@ -284,22 +614,23 @@
       </article>
 
       <!-- SCRATCH -->
-      <article class="tarjeta-red rounded-2xl p-5 flex flex-col justify-between gap-5">
+      <article class="tarjeta-lista rounded-2xl p-5 border border-l-4 border-l-[#f97316] flex flex-col justify-between gap-5">
         <div class="space-y-4">
           <div class="flex items-center justify-between">
             <img
               src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRvtzpPSqh5D_gIwvnq-op8RjvrnAAx95s9-l8JaL-RgjVjlH8tJReUmNzR&s=10.png"
               alt="Scratch N3xx_Us_Oficial"
-              class="w-12 h-12 rounded-xl object-cover border border-white/15 shrink-0"
+              class="icono-lista w-12 h-12 rounded-xl object-cover border shrink-0"
+              style="border-color: var(--borde);"
             />
-            <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-400/25">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-500/15 text-amber-500 border border-amber-400/30">
               Scratch
             </span>
           </div>
 
           <div>
-            <h2 class="text-lg font-extrabold tracking-tight">N3xx_Us_Oficial</h2>
-            <p class="text-xs text-zinc-400 mt-1 leading-relaxed">
+            <h3 class="text-lg font-extrabold tracking-tight">N3xx_Us_Oficial</h3>
+            <p class="text-xs texto-suave mt-1 leading-relaxed">
               Perfil oficial en Scratch con proyectos interactivos, animaciones y experimentos.
             </p>
           </div>
@@ -310,15 +641,16 @@
             href="https://scratch.mit.edu/users/N3xx_Us_Oficial"
             target="_blank"
             rel="noopener noreferrer"
-            class="btn-accion w-full py-2.5 px-3.5 rounded-xl bg-white text-zinc-950 font-bold text-xs flex items-center justify-center gap-1.5"
+            class="flecha-entrar btn-accion w-full py-2.5 px-3.5 rounded-xl bg-[#f97316] text-[#140801] font-extrabold text-xs flex items-center justify-center gap-1.5"
           >
             <span>Ver en Scratch</span>
             <span>↗</span>
           </a>
           <button
             id="btn-copy-sc"
+            type="button"
             onclick="copiarLink('https://scratch.mit.edu/users/N3xx_Us_Oficial', 'btn-copy-sc')"
-            class="btn-accion w-full py-2 px-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-300 font-semibold text-xs border border-zinc-800"
+            class="btn-ajustes btn-accion w-full py-2 px-3 rounded-xl font-semibold text-xs border"
           >
             📋 Copiar perfil
           </button>
@@ -328,20 +660,20 @@
     </div>
 
     <!-- WIDGET DE DISCORD ABAJO -->
-    <section class="tarjeta-red rounded-2xl p-5 sm:p-6 max-w-md w-full mx-auto space-y-4">
+    <section class="tarjeta-lista rounded-2xl p-5 sm:p-6 border border-l-4 border-l-[#2563eb] max-w-md w-full mx-auto space-y-4">
       <div class="flex items-center justify-between">
         <div>
-          <span class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-300 block">
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#2563eb] block">
             💬 Widget en Vivo
           </span>
           <h2 class="text-base sm:text-lg font-extrabold tracking-tight">Servidor de Discord</h2>
         </div>
-        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-300 border border-indigo-400/25">
+        <span class="text-[10px] font-extrabold px-2.5 py-1 rounded bg-[#84cc16]/20 text-[#84cc16] border border-[#84cc16]/50">
           En línea
         </span>
       </div>
 
-      <div class="w-full rounded-xl overflow-hidden border border-white/10 bg-[#0d0e11] flex justify-center">
+      <div class="w-full rounded-xl overflow-hidden border flex justify-center" style="border-color: var(--borde); background-color: var(--bg-base);">
         <iframe
           src="https://discord.com/widget?id=1572756862607036538&theme=dark"
           width="350"
@@ -357,14 +689,93 @@
 
     <!-- ENLACE DE REGRESO -->
     <div class="text-center pt-1">
-      <a href="../" class="text-xs text-zinc-400 hover:text-white underline transition">
+      <a href="../" class="text-xs texto-suave hover:underline font-semibold transition">
         ← Volver al inicio principal
       </a>
     </div>
 
   </main>
 
+  <!-- PIE DE PÁGINA CON ©Copyright: RoinPin Y SERVIDOR: ACTIVO CON BOLA VERDE ANIMADA -->
+  <footer class="superficie border-t mt-auto">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
+      <p class="firma-animada inline-block font-extrabold">
+        <span class="text-[#84cc16]">©Copyright:</span> <span class="text-[#f97316]">RoinPin</span>
+      </p>
+      <div class="text-center sm:text-right leading-tight">
+        <div class="font-extrabold inline-flex items-center gap-1.5">
+          <span>Servidor: Activo</span>
+          <span class="bola-verde-animada" aria-label="Activo"></span>
+        </div>
+        <div class="texto-suave font-semibold">Ultima Acualizacion: 4/12/26</div>
+      </div>
+    </div>
+  </footer>
+
   <script>
+    let temaActual = 'blanco';
+
+    function actualizarRelojPerfiles() {
+      const ahora = new Date();
+      const dias = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+
+      const horas = String(ahora.getHours()).padStart(2, '0');
+      const minutos = String(ahora.getMinutes()).padStart(2, '0');
+      const segundos = String(ahora.getSeconds()).padStart(2, '0');
+
+      const diaNombre = dias[ahora.getDay()];
+      const diaNum = ahora.getDate();
+      const mesNum = ahora.getMonth() + 1;
+      const anioNum = ahora.getFullYear();
+
+      const elHora = document.getElementById('dato-hora');
+      const elDia = document.getElementById('dato-dia');
+      const elFecha = document.getElementById('dato-fecha');
+
+      if (elHora) elHora.textContent = `${horas}:${minutos}:${segundos}`;
+      if (elDia) elDia.textContent = diaNombre;
+      if (elFecha) elFecha.textContent = `${diaNum}/${mesNum}/${anioNum}`;
+    }
+
+    function cambiarModoRendimiento(modo) {
+      const cuerpo = document.getElementById('cuerpo-principal');
+      const btnPc = document.getElementById('btn-modo-pc');
+      const btnMovil = document.getElementById('btn-modo-movil');
+
+      btnPc.classList.remove('activo-lima', 'activo-naranja', 'activo-azul');
+      btnMovil.classList.remove('activo-lima', 'activo-naranja', 'activo-azul');
+
+      if (modo === 'pc') {
+        cuerpo.classList.add('modo-pc-activo');
+        btnPc.classList.add('activo-azul');
+        localStorage.setItem('portal_modo', 'pc');
+      } else {
+        cuerpo.classList.remove('modo-pc-activo');
+        btnMovil.classList.add('activo-naranja');
+        localStorage.setItem('portal_modo', 'movil');
+      }
+    }
+
+    function cambiarTema(clave) {
+      temaActual = clave === 'negro' ? 'negro' : 'blanco';
+      localStorage.setItem('portal_tema', temaActual);
+
+      const cuerpo = document.getElementById('cuerpo-principal');
+      const btnBlanco = document.getElementById('btn-tema-blanco');
+      const btnNegro = document.getElementById('btn-tema-negro');
+
+      btnBlanco.classList.remove('activo-lima', 'activo-naranja', 'activo-azul');
+      btnNegro.classList.remove('activo-lima', 'activo-naranja', 'activo-azul');
+
+      if (temaActual === 'negro') {
+        cuerpo.classList.add('tema-negro');
+        btnNegro.classList.add('activo-lima');
+      } else {
+        cuerpo.classList.remove('tema-negro');
+        btnBlanco.classList.add('activo-lima');
+      }
+    }
+
     function copiarLink(url, btnId) {
       const btn = document.getElementById(btnId);
       if (!btn) return;
@@ -377,6 +788,17 @@
         btn.innerHTML = textoOriginal;
       }, 2000);
     }
+
+    (function inicializar() {
+      const temaGuardado = localStorage.getItem('portal_tema') || 'blanco';
+      cambiarTema(temaGuardado);
+
+      const modoGuardado = localStorage.getItem('portal_modo') || (window.innerWidth < 768 ? 'movil' : 'pc');
+      cambiarModoRendimiento(modoGuardado);
+
+      actualizarRelojPerfiles();
+      setInterval(actualizarRelojPerfiles, 1000);
+    })();
   </script>
 </body>
 </html>
