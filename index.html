@@ -8,350 +8,589 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
+
   <style>
-    body { 
-      transition: background-color 0.35s ease, color 0.25s ease; 
-      overflow-x: hidden; 
+    :root {
+      --c-lima: #84cc16;
+      --c-naranja: #f97316;
+      --c-azul: #2563eb;
+      --bg-base: #f4f6fa;
+      --bg-imagen: url('./1.png');
+      --velo-fondo: rgba(244, 246, 250, 0.55);
+      --bg-superficie: rgba(255, 255, 255, 0.9);
+      --bg-tarjeta: rgba(255, 255, 255, 0.92);
+      --bg-boton: #e9edf3;
+      --borde: #cfd6e2;
+      --texto: #0f172a;
+      --texto-suave: #475569;
+    }
+
+    body.tema-negro {
+      --bg-base: #090a0e;
+      --bg-imagen: url('./2.png');
+      --velo-fondo: rgba(9, 10, 14, 0.6);
+      --bg-superficie: rgba(17, 20, 28, 0.9);
+      --bg-tarjeta: rgba(22, 26, 36, 0.92);
+      --bg-boton: #1e2433;
+      --borde: #2b3347;
+      --texto: #f8fafc;
+      --texto-suave: #cbd5e1;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      background-image: linear-gradient(var(--velo-fondo), var(--velo-fondo)), var(--bg-imagen);
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: var(--texto);
       font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    .inicio-card {
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, border-color 0.25s ease;
+    .superficie {
+      background-color: var(--bg-superficie);
+      border-color: var(--borde);
     }
 
-    body.modo-pc-activo .inicio-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 18px 32px -12px rgba(0, 0, 0, 0.45);
+    .tarjeta-lista {
+      position: relative;
+      overflow: hidden;
+      background-color: var(--bg-tarjeta);
+      border-color: var(--borde);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, background-color 0.25s ease;
     }
 
-    body.modo-pc-activo .inicio-card:hover .icon-box {
-      transform: scale(1.08);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    .icono-lista,
+    .flecha-entrar,
+    .badge-pulso,
+    .firma-animada,
+    .bola-verde-animada {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .icon-box {
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    .bola-verde-animada {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border-radius: 9999px;
+      background-color: #4ade80;
+      box-shadow: 0 0 8px rgba(74, 222, 128, 0.85), 0 0 16px rgba(74, 222, 128, 0.5);
+      vertical-align: middle;
     }
 
-    body.modo-pc-activo button:hover, 
-    body.modo-pc-activo a.btn-anim:hover {
-      transform: scale(1.015);
-      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease;
+    .texto-suave {
+      color: var(--texto-suave);
     }
 
-    body.modo-pc-activo button:active, 
-    body.modo-pc-activo a.btn-anim:active {
-      transform: scale(0.98) !important;
-      transition: transform 0.07s ease;
+    .btn-ajustes {
+      background-color: var(--bg-boton);
+      border-color: var(--borde);
+      color: var(--texto);
+      transition: transform 0.18s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-ajustes.activo-lima {
+      background-color: var(--c-lima);
+      border-color: var(--c-lima);
+      color: #090d03;
+    }
+
+    .btn-ajustes.activo-naranja {
+      background-color: var(--c-naranja);
+      border-color: var(--c-naranja);
+      color: #140801;
+    }
+
+    .btn-ajustes.activo-azul {
+      background-color: var(--c-azul);
+      border-color: var(--c-azul);
+      color: #ffffff;
+    }
+
+    /* ============================================================
+       ANIMACIONES EXCLUSIVAS PARA MODO PC
+       ============================================================ */
+    @keyframes pcFondoPaneo {
+      0% {
+        background-position: 0% 25%;
+        background-size: 100% 100%;
+      }
+      50% {
+        background-position: 100% 75%;
+        background-size: 108% 108%;
+      }
+      100% {
+        background-position: 0% 25%;
+        background-size: 100% 100%;
+      }
+    }
+
+    @keyframes pcBajarHeader {
+      0% {
+        opacity: 0;
+        transform: translateY(-22px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pcBarraPulso {
+      0%, 100% {
+        transform: translateY(0px);
+        box-shadow: 0 4px 18px rgba(37, 99, 235, 0.16);
+      }
+      50% {
+        transform: translateY(2px);
+        box-shadow: 0 8px 26px rgba(132, 204, 22, 0.22);
+      }
+    }
+
+    @keyframes pcLineaBarra {
+      0% {
+        transform: translateX(-100%);
+      }
+      100% {
+        transform: translateX(220%);
+      }
+    }
+
+    @keyframes pcSubirCascada {
+      0% {
+        opacity: 0;
+        transform: translateY(28px) scale(0.97);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes pcFlotarBienvenida {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-6px);
+      }
+    }
+
+    @keyframes pcBarridoBrillo {
+      0% {
+        transform: translateX(-140%) skewX(-22deg);
+      }
+      100% {
+        transform: translateX(260%) skewX(-22deg);
+      }
+    }
+
+    @keyframes pcPulsoSuave {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.06);
+      }
+    }
+
+    @keyframes pcBamboleoIcono {
+      0%, 100% {
+        transform: rotate(0deg) scale(1);
+      }
+      25% {
+        transform: rotate(-7deg) scale(1.08);
+      }
+      75% {
+        transform: rotate(7deg) scale(1.08);
+      }
+    }
+
+    @keyframes pcBolaVerdeAlumbra {
+      0%, 100% {
+        transform: scale(1);
+        background-color: #4ade80;
+        box-shadow: 0 0 8px rgba(74, 222, 128, 0.8), 0 0 18px rgba(74, 222, 128, 0.5);
+      }
+      50% {
+        transform: scale(1.32);
+        background-color: #86efac;
+        box-shadow: 0 0 16px rgba(74, 222, 128, 1), 0 0 32px rgba(74, 222, 128, 0.9);
+      }
+    }
+
+    body.modo-pc-activo {
+      animation: pcFondoPaneo 24s ease-in-out infinite;
+    }
+
+    body.modo-pc-activo #header-principal {
+      overflow: hidden;
+      animation:
+        pcBajarHeader 0.55s cubic-bezier(0.22, 1, 0.36, 1) both,
+        pcBarraPulso 3.8s ease-in-out 0.6s infinite;
+    }
+
+    body.modo-pc-activo #header-principal::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 45%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--c-lima), var(--c-azul), var(--c-naranja));
+      animation: pcLineaBarra 3.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    body.modo-pc-activo #seccion-bienvenida {
+      animation:
+        pcSubirCascada 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both,
+        pcFlotarBienvenida 5.5s ease-in-out 0.8s infinite;
+    }
+
+    body.modo-pc-activo #seccion-bienvenida:hover {
+      transform: translateY(-7px) scale(1.01);
+    }
+
+    body.modo-pc-activo #lista-accesos .tarjeta-lista:nth-child(1) {
+      animation: pcSubirCascada 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+    }
+
+    body.modo-pc-activo #lista-accesos .tarjeta-lista:nth-child(2) {
+      animation: pcSubirCascada 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+    }
+
+    body.modo-pc-activo #lista-accesos .tarjeta-lista:nth-child(3) {
+      animation: pcSubirCascada 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.34s both;
+    }
+
+    body.modo-pc-activo #lista-accesos .tarjeta-lista:nth-child(4) {
+      animation: pcSubirCascada 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.43s both;
+    }
+
+    body.modo-pc-activo .tarjeta-lista::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.18),
+        transparent
+      );
+      transform: translateX(-140%) skewX(-22deg);
+      pointer-events: none;
+    }
+
+    body.modo-pc-activo .tarjeta-lista:hover {
+      transform: translateX(8px) translateY(-3px) scale(1.012);
+    }
+
+    body.modo-pc-activo .tarjeta-lista:hover::after {
+      animation: pcBarridoBrillo 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    body.modo-pc-activo .tarjeta-lista:hover .icono-lista {
+      animation: pcBamboleoIcono 0.65s ease-in-out infinite;
+    }
+
+    body.modo-pc-activo .tarjeta-lista:hover .flecha-entrar {
+      transform: translateX(5px) scale(1.08);
+    }
+
+    body.modo-pc-activo .bola-verde-animada {
+      animation: pcBolaVerdeAlumbra 1.5s ease-in-out infinite;
+    }
+
+    body.modo-pc-activo .badge-pulso {
+      animation: pcPulsoSuave 2.4s ease-in-out infinite;
+    }
+
+    body.modo-pc-activo .firma-animada {
+      animation: pcPulsoSuave 3.2s ease-in-out infinite;
+    }
+
+    body.modo-pc-activo .btn-ajustes:hover {
+      transform: translateY(-2px) scale(1.05);
+    }
+
+    body.modo-pc-activo .btn-ajustes:active {
+      transform: scale(0.95);
+    }
+
+    /* En modo móvil, todo queda estático y limpio */
+    body:not(.modo-pc-activo),
+    body:not(.modo-pc-activo) * {
+      animation: none !important;
     }
   </style>
 </head>
-<body id="cuerpo-principal" class="modo-pc-activo min-h-screen flex flex-col md:flex-row antialiased">
+<body id="cuerpo-principal" class="modo-pc-activo min-h-screen flex flex-col antialiased">
 
-  <!-- FONDO OSCURO MÓVIL -->
-  <div id="mobile-overlay" onclick="toggleSidebar()" class="fixed inset-0 bg-black/70 z-40 hidden md:hidden"></div>
+  <!-- BARRA SUPERIOR HORIZONTAL -->
+  <header id="header-principal" class="superficie border-b sticky top-0 z-30">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
 
-  <!-- PANEL LATERAL -->
-  <aside id="sidebar-panel" class="fixed inset-y-0 left-0 w-72 sm:w-80 transform -translate-x-full md:translate-x-0 md:sticky md:top-0 md:h-screen flex flex-col justify-between p-5 sm:p-6 border-r transition-transform duration-200 ease-out z-50 overflow-y-auto">
-    <div class="space-y-6">
-      <div class="flex items-center justify-between pb-4 border-b border-current/15">
-        <a href="./" class="flex items-center gap-3">
-          <div id="logo-header-box" class="w-11 h-11 rounded-2xl flex items-center justify-center font-black text-xl shadow-sm overflow-hidden p-1">
-            <img src="https://play-lh.googleusercontent.com/Vt3x_xEWabXw14MyYKfeFGazAxLFKg4Q-rAowh_ZYAI3-kcX7qkots-9opxGglSJ3vIbG9iBF2vppWjihACH" alt="Logo" class="w-full h-full object-cover rounded-xl" />
-          </div>
-          <div>
-            <h1 class="text-base font-extrabold tracking-tight leading-tight">INICIO</h1>
-            <p class="text-[10px] font-semibold tracking-wider uppercase opacity-70">Portal Principal</p>
-          </div>
-        </a>
-        <button onclick="toggleSidebar()" class="md:hidden p-2 rounded-xl bg-zinc-800 text-white text-sm font-bold">✕</button>
-      </div>
-
-      <!-- INTERRUPTOR DE MODO PC / MÓVIL -->
-      <div id="caja-rendimiento" class="p-3.5 rounded-2xl border space-y-2.5">
-        <span class="text-[10px] font-bold uppercase tracking-wider opacity-70 block">Rendimiento Visual</span>
-        <div class="grid grid-cols-2 gap-2">
-          <button id="btn-modo-pc" onclick="cambiarModoRendimiento('pc')" class="py-2 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1">
-            💻 Modo PC
-          </button>
-          <button id="btn-modo-movil" onclick="cambiarModoRendimiento('movil')" class="py-2 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1">
-            📱 Modo Móvil
-          </button>
+      <!-- LOGO Y NOMBRE -->
+      <a href="./" class="flex items-center gap-3 group">
+        <div class="icono-lista w-10 h-10 rounded-xl bg-[#84cc16] text-[#090d03] flex items-center justify-center font-black text-base overflow-hidden p-0.5 shrink-0">
+          <img
+            src="https://play-lh.googleusercontent.com/Vt3x_xEWabXw14MyYKfeFGazAxLFKg4Q-rAowh_ZYAI3-kcX7qkots-9opxGglSJ3vIbG9iBF2vppWjihACH"
+            alt="Portal Principal"
+            class="w-full h-full object-cover rounded-lg"
+            onerror="this.style.display='none'; this.parentElement.textContent='PW';"
+          />
         </div>
-      </div>
-
-      <!-- SELECTOR DE TEMA: BLANCO Y NEGRO -->
-      <div class="space-y-2.5">
-        <p class="text-[10px] font-bold uppercase tracking-wider opacity-70">Apariencia</p>
-        <div class="grid grid-cols-2 gap-2">
-          <button id="btn-tema-blanco" onclick="cambiarTema('blanco', true)" class="p-3 rounded-xl text-xs font-bold text-center transition">
-            ⬜ Blanco
-          </button>
-          <button id="btn-tema-negro" onclick="cambiarTema('negro', true)" class="p-3 rounded-xl text-xs font-bold text-center transition">
-            ⬛ Negro
-          </button>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-none">INICIO</h1>
+          <span class="text-[11px] font-semibold texto-suave">Portal Principal</span>
         </div>
-      </div>
-    </div>
+      </a>
 
-    <div class="pt-4 mt-6 border-t border-current/15 text-[11px] opacity-70 flex items-center justify-between">
-      <span id="texto-estado-modo">Modo PC (Animaciones ON)</span>
-      <span id="texto-tema-activo" class="font-semibold">Negro</span>
-    </div>
-  </aside>
-
-  <!-- CONTENIDO PRINCIPAL -->
-  <div class="flex-1 flex flex-col min-h-screen w-full">
-    
-    <header id="barra-superior" class="py-3.5 px-4 sm:px-8 sticky top-0 z-30 border-b flex items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5">
-        <button id="btn-menu-movil" onclick="toggleSidebar()" aria-label="Abrir menú" class="md:hidden px-3 py-2 rounded-xl border text-xs font-bold">
-          ☰ Menú
+      <!-- CONTROLES HORIZONTALES DE TEMA Y RENDIMIENTO -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="btn-tema-blanco" type="button" onclick="cambiarTema('blanco')" class="btn-ajustes border px-3 py-1.5 rounded-xl text-xs font-extrabold">
+          ⬜ Blanco
         </button>
-        <span id="banner-badge" class="text-[10px] font-extrabold px-3 py-1.5 rounded-full uppercase tracking-wider">
-          Inicio
+        <button id="btn-tema-negro" type="button" onclick="cambiarTema('negro')" class="btn-ajustes border px-3 py-1.5 rounded-xl text-xs font-extrabold">
+          ⬛ Negro
+        </button>
+        <button id="btn-modo-pc" type="button" onclick="cambiarModoRendimiento('pc')" class="btn-ajustes border px-3 py-1.5 rounded-xl text-xs font-extrabold">
+          💻 Modo PC
+        </button>
+        <button id="btn-modo-movil" type="button" onclick="cambiarModoRendimiento('movil')" class="btn-ajustes border px-3 py-1.5 rounded-xl text-xs font-extrabold">
+          📱 Móvil
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL EN LISTA VERTICAL HACIA ABAJO -->
+  <main class="max-w-4xl w-full mx-auto px-4 sm:px-6 py-7 sm:py-9 flex-1 space-y-6">
+
+    <!-- BIENVENIDA -->
+    <section id="seccion-bienvenida" class="tarjeta-lista rounded-2xl p-5 sm:p-6 border border-l-4 border-l-[#2563eb] space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="badge-pulso inline-block px-2.5 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-[#84cc16] text-[#090d03]">
+            Portal Principal
+          </span>
+          <span class="badge-pulso inline-block px-2.5 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-[#f97316] text-[#140801]">
+            Inicio
+          </span>
+        </div>
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-bold">
+          <span><strong class="text-[#2563eb]">Hora:</strong> <span id="dato-hora">--:--:--</span></span>
+          <span><strong class="text-[#f97316]">Día:</strong> <span id="dato-dia">---</span></span>
+          <span><strong class="text-[#84cc16]">Fecha:</strong> <span id="dato-fecha">--/--/----</span></span>
+        </div>
+      </div>
+      <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Bienvenido</h2>
+      <p class="text-xs sm:text-sm leading-relaxed texto-suave">
+        Bienvenido a la página principal del sitio. Este espacio reúne en una lista directa los accesos más importantes para que entres rápido y sin complicaciones desde computadora o teléfono. Aquí puedes visitar Perfiles, entrar a NovaPlay para disfrutar juegos desde el navegador y conectarte directo a nuestros servidores de Minecraft y ClassiCube. Cambia entre Blanco o Negro y ajusta el rendimiento cuando lo necesites.
+      </p>
+    </section>
+
+    <!-- LISTA VERTICAL DE ACCESOS -->
+    <section id="lista-accesos" aria-label="Accesos principales" class="flex flex-col gap-3.5">
+
+      <!-- 1. PERFILES (LIMA) -->
+      <a href="./Perfiles/" class="tarjeta-lista rounded-2xl p-4 sm:p-5 border border-l-4 border-l-[#84cc16] hover:border-[#84cc16] flex items-center justify-between gap-4">
+        <div class="flex items-center gap-4 min-w-0">
+          <div class="icono-lista w-14 h-14 rounded-2xl bg-[#84cc16]/15 border border-[#84cc16]/40 text-[#84cc16] flex items-center justify-center overflow-hidden p-1.5 shrink-0 font-black text-sm">
+            <img
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjVbpMLrxokI1h8S1JUfs3IRxk1nWJu_rhUzZLuF-oHQ&s=10.png"
+              alt="Perfiles"
+              class="w-full h-full object-cover rounded-xl"
+              onerror="this.style.display='none'; this.parentElement.textContent='PF';"
+            />
+          </div>
+          <div class="min-w-0">
+            <span class="block text-base sm:text-lg font-extrabold tracking-tight truncate">
+              Perfiles
+            </span>
+            <span class="block text-xs texto-suave leading-snug mt-0.5">
+              Sígueme en mis perfiles y comunidad
+            </span>
+          </div>
+        </div>
+        <span class="flecha-entrar px-3.5 py-2 rounded-xl bg-[#84cc16] text-[#090d03] text-xs font-black shrink-0">
+          Entrar →
         </span>
+      </a>
+
+      <!-- 2. NOVAPLAY (AZUL) -->
+      <a href="./NovaPlay/" class="tarjeta-lista rounded-2xl p-4 sm:p-5 border border-l-4 border-l-[#2563eb] hover:border-[#2563eb] flex items-center justify-between gap-4">
+        <div class="flex items-center gap-4 min-w-0">
+          <div class="icono-lista w-14 h-14 rounded-2xl bg-[#2563eb]/15 border border-[#2563eb]/40 text-[#2563eb] flex items-center justify-center overflow-hidden p-1.5 shrink-0 font-black text-sm">
+            <img
+              src="https://play-lh.googleusercontent.com/Vt3x_xEWabXw14MyYKfeFGazAxLFKg4Q-rAowh_ZYAI3-kcX7qkots-9opxGglSJ3vIbG9iBF2vppWjihACH"
+              alt="NovaPlay"
+              class="w-full h-full object-cover rounded-xl"
+              onerror="this.style.display='none'; this.parentElement.textContent='NP';"
+            />
+          </div>
+          <div class="min-w-0">
+            <span class="block text-base sm:text-lg font-extrabold tracking-tight truncate">
+              NovaPlay
+            </span>
+            <span class="block text-xs texto-suave leading-snug mt-0.5">
+              Juega un montón de juegos desde el navegador
+            </span>
+          </div>
+        </div>
+        <span class="flecha-entrar px-3.5 py-2 rounded-xl bg-[#2563eb] text-white text-xs font-black shrink-0">
+          Entrar →
+        </span>
+      </a>
+
+      <!-- 3. MINECRAFT SERVER (NARANJA) -->
+      <a href="./Minecraft/" class="tarjeta-lista rounded-2xl p-4 sm:p-5 border border-l-4 border-l-[#f97316] hover:border-[#f97316] flex items-center justify-between gap-4">
+        <div class="flex items-center gap-4 min-w-0">
+          <div class="icono-lista w-14 h-14 rounded-2xl bg-[#f97316]/15 border border-[#f97316]/40 text-[#f97316] flex items-center justify-center overflow-hidden p-1.5 shrink-0 font-black text-sm">
+            <img
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTRIZ--gcmxq1Kecc1e-p5A5WcWAn3j0uOSzZX38gzMlw&s=10.png"
+              alt="MineCraft Server"
+              class="w-full h-full object-cover rounded-xl"
+              onerror="this.style.display='none'; this.parentElement.textContent='MC';"
+            />
+          </div>
+          <div class="min-w-0">
+            <span class="block text-base sm:text-lg font-extrabold tracking-tight truncate">
+              MineCraft Server
+            </span>
+            <span class="block text-xs texto-suave leading-snug mt-0.5">
+              Entra a nuestro server de Minecraft
+            </span>
+          </div>
+        </div>
+        <span class="flecha-entrar px-3.5 py-2 rounded-xl bg-[#f97316] text-[#140801] text-xs font-black shrink-0">
+          Entrar →
+        </span>
+      </a>
+
+      <!-- 4. CLASSICUBE SERVER (LIMA / AZUL) -->
+      <a href="./ClassiCube/" class="tarjeta-lista rounded-2xl p-4 sm:p-5 border border-l-4 border-l-[#84cc16] hover:border-[#2563eb] flex items-center justify-between gap-4">
+        <div class="flex items-center gap-4 min-w-0">
+          <div class="icono-lista w-14 h-14 rounded-2xl bg-[#84cc16]/15 border border-[#2563eb]/40 text-[#84cc16] flex items-center justify-center overflow-hidden p-1.5 shrink-0 font-black text-sm">
+            <img
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTUMxUFhcMv09HD2LDzZlHiFLAG-eY4U8UgVu1Pm1iVKg&s=10"
+              alt="ClassiCube Server"
+              class="w-full h-full object-cover rounded-xl"
+              onerror="this.style.display='none'; this.parentElement.textContent='CC';"
+            />
+          </div>
+          <div class="min-w-0">
+            <span class="block text-base sm:text-lg font-extrabold tracking-tight truncate">
+              ClassiCube Server
+            </span>
+            <span class="block text-xs texto-suave leading-snug mt-0.5">
+              Entra a nuestro server de ClassiCube
+            </span>
+          </div>
+        </div>
+        <span class="flecha-entrar px-3.5 py-2 rounded-xl bg-[#2563eb] text-white text-xs font-black shrink-0">
+          Entrar →
+        </span>
+      </a>
+
+    </section>
+
+  </main>
+
+  <!-- PIE DE PÁGINA CON ©Copyright: RoinPin Y SERVIDOR: ACTIVO CON BOLA VERDE ANIMADA -->
+  <footer class="superficie border-t mt-auto">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
+      <p class="firma-animada inline-block font-extrabold">
+        <span class="text-[#84cc16]">©Copyright:</span> <span class="text-[#f97316]">RoinPin</span>
+      </p>
+      <div class="text-center sm:text-right leading-tight">
+        <div class="font-extrabold inline-flex items-center gap-1.5">
+          <span>Servidor: Activo</span>
+          <span class="bola-verde-animada" aria-label="Activo"></span>
+        </div>
+        <div class="texto-suave font-semibold">Ultima Acualizacion: 4/12/26</div>
       </div>
-
-      <span class="text-xs font-medium opacity-70 hidden sm:block">
-        Selecciona a dónde quieres ir
-      </span>
-    </header>
-
-    <main class="max-w-3xl w-full mx-auto px-4 sm:px-8 py-8 sm:py-10 flex-1 flex flex-col justify-center gap-6">
-
-      <!-- DESCRIPCIÓN DE 100 PALABRAS ARRIBA DEL TODO -->
-      <div class="space-y-2 pb-4 border-b border-current/15">
-        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Bienvenido</h2>
-        <p class="text-xs sm:text-sm leading-relaxed opacity-75">
-          Bienvenido a la página principal del sitio. Este espacio reúne en un solo lugar los accesos más importantes para que navegues rápido y sin complicaciones desde cualquier dispositivo. Aquí puedes entrar directamente a NovaPlay para disfrutar un montón de juegos y herramientas web desde el navegador, conectarte a nuestro servidor de Minecraft, visitar los perfiles para mantenerte al día con novedades y avisos, o unirte a nuestro servidor de ClassiCube para jugar y compartir en comunidad. Elige el tema en blanco o negro y ajusta el rendimiento según uses computadora o teléfono para tener la mejor experiencia posible.
-        </p>
-      </div>
-
-      <!-- LISTA VERTICAL DE BOTONES PRINCIPALES -->
-      <section id="botones-principales" class="grid grid-cols-1 gap-4">
-
-        <!-- 1. NOVAPLAY -->
-        <a href="./NovaPlay/" class="btn-anim inicio-card boton-portal rounded-3xl p-5 sm:p-6 border flex items-center justify-between gap-4 transition">
-          <div class="flex items-center gap-4 min-w-0">
-            <div class="icon-box icono-portal w-14 h-14 rounded-2xl border flex items-center justify-center overflow-hidden p-1.5 shrink-0">
-              <img src="https://play-lh.googleusercontent.com/Vt3x_xEWabXw14MyYKfeFGazAxLFKg4Q-rAowh_ZYAI3-kcX7qkots-9opxGglSJ3vIbG9iBF2vppWjihACH" alt="NovaPlay" class="w-full h-full object-cover rounded-xl" />
-            </div>
-            <div class="min-w-0">
-              <span class="titulo-portal block text-base sm:text-lg font-extrabold tracking-tight truncate">
-                NovaPlay
-              </span>
-              <span class="sub-portal block text-xs leading-snug mt-0.5">
-                Juega un montón de juegos desde el navegador
-              </span>
-            </div>
-          </div>
-          <span class="flecha-portal text-lg font-extrabold shrink-0">→</span>
-        </a>
-
-        <!-- 2. MINECRAFT SERVER -->
-        <a href="./Minecraft/" class="btn-anim inicio-card boton-portal rounded-3xl p-5 sm:p-6 border flex items-center justify-between gap-4 transition">
-          <div class="flex items-center gap-4 min-w-0">
-            <div class="icon-box icono-portal w-14 h-14 rounded-2xl border flex items-center justify-center overflow-hidden p-1.5 shrink-0">
-              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTRIZ--gcmxq1Kecc1e-p5A5WcWAn3j0uOSzZX38gzMlw&s=10.png" alt="MineCraft Server" class="w-full h-full object-cover rounded-xl" />
-            </div>
-            <div class="min-w-0">
-              <span class="titulo-portal block text-base sm:text-lg font-extrabold tracking-tight truncate">
-                MineCraft Server
-              </span>
-              <span class="sub-portal block text-xs leading-snug mt-0.5">
-                Entra a nuestro server de Minecraft
-              </span>
-            </div>
-          </div>
-          <span class="flecha-portal text-lg font-extrabold shrink-0">→</span>
-        </a>
-
-        <!-- 3. PERFILES -->
-        <a href="./Perfiles/" class="btn-anim inicio-card boton-portal rounded-3xl p-5 sm:p-6 border flex items-center justify-between gap-4 transition">
-          <div class="flex items-center gap-4 min-w-0">
-            <div class="icon-box icono-portal w-14 h-14 rounded-2xl border flex items-center justify-center overflow-hidden p-1.5 shrink-0">
-              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjVbpMLrxokI1h8S1JUfs3IRxk1nWJu_rhUzZLuF-oHQ&s=10.png" alt="Perfiles" class="w-full h-full object-cover rounded-xl" />
-            </div>
-            <div class="min-w-0">
-              <span class="titulo-portal block text-base sm:text-lg font-extrabold tracking-tight truncate">
-                Perfiles
-              </span>
-              <span class="sub-portal block text-xs leading-snug mt-0.5">
-                Sígueme en mis perfiles y comunidad
-              </span>
-            </div>
-          </div>
-          <span class="flecha-portal text-lg font-extrabold shrink-0">→</span>
-        </a>
-
-        <!-- 4. CLASSICUBE SERVER -->
-        <a href="./ClassiCube/" class="btn-anim inicio-card boton-portal rounded-3xl p-5 sm:p-6 border flex items-center justify-between gap-4 transition">
-          <div class="flex items-center gap-4 min-w-0">
-            <div class="icon-box icono-portal w-14 h-14 rounded-2xl border flex items-center justify-center overflow-hidden p-1.5 shrink-0">
-              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTUMxUFhcMv09HD2LDzZlHiFLAG-eY4U8UgVu1Pm1iVKg&s=10" alt="ClassiCube Server" class="w-full h-full object-cover rounded-xl" />
-            </div>
-            <div class="min-w-0">
-              <span class="titulo-portal block text-base sm:text-lg font-extrabold tracking-tight truncate">
-                ClassiCube Server
-              </span>
-              <span class="sub-portal block text-xs leading-snug mt-0.5">
-                Entra a nuestro server de ClassiCube
-              </span>
-            </div>
-          </div>
-          <span class="flecha-portal text-lg font-extrabold shrink-0">→</span>
-        </a>
-
-      </section>
-
-    </main>
-
-    <footer id="footer-principal" class="py-5 px-4 sm:px-8 text-xs border-t mt-auto">
-      <div class="max-w-3xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left opacity-75">
-        <p class="font-semibold">Portal Principal</p>
-        <p>NovaPlay • MineCraft • Perfiles • ClassiCube</p>
-      </div>
-    </footer>
-  </div>
+    </div>
+  </footer>
 
   <script>
-    let temaActual = 'negro';
+    let temaActual = 'blanco';
+
+    function actualizarRelojBienvenida() {
+      const ahora = new Date();
+      const dias = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+
+      const horas = String(ahora.getHours()).padStart(2, '0');
+      const minutos = String(ahora.getMinutes()).padStart(2, '0');
+      const segundos = String(ahora.getSeconds()).padStart(2, '0');
+
+      const diaNombre = dias[ahora.getDay()];
+      const diaNum = ahora.getDate();
+      const mesNum = ahora.getMonth() + 1;
+      const anioNum = ahora.getFullYear();
+
+      const elHora = document.getElementById('dato-hora');
+      const elDia = document.getElementById('dato-dia');
+      const elFecha = document.getElementById('dato-fecha');
+
+      if (elHora) elHora.textContent = `${horas}:${minutos}:${segundos}`;
+      if (elDia) elDia.textContent = diaNombre;
+      if (elFecha) elFecha.textContent = `${diaNum}/${mesNum}/${anioNum}`;
+    }
 
     function cambiarModoRendimiento(modo) {
       const cuerpo = document.getElementById('cuerpo-principal');
       const btnPc = document.getElementById('btn-modo-pc');
       const btnMovil = document.getElementById('btn-modo-movil');
-      const textoEstado = document.getElementById('texto-estado-modo');
-      const esBlanco = temaActual === 'blanco';
 
-      const activoClass = esBlanco
-        ? "py-2 px-3 rounded-xl text-xs font-bold bg-zinc-950 text-white shadow-sm transition"
-        : "py-2 px-3 rounded-xl text-xs font-bold bg-white text-zinc-950 shadow-sm transition";
-      const inactivoClass = esBlanco
-        ? "py-2 px-3 rounded-xl text-xs font-semibold bg-zinc-100 text-zinc-700 border border-zinc-300 transition"
-        : "py-2 px-3 rounded-xl text-xs font-semibold bg-zinc-900 text-zinc-400 border border-zinc-800 transition";
+      btnPc.classList.remove('activo-lima', 'activo-naranja', 'activo-azul');
+      btnMovil.classList.remove('activo-lima', 'activo-naranja', 'activo-azul');
 
       if (modo === 'pc') {
         cuerpo.classList.add('modo-pc-activo');
-        btnPc.className = activoClass;
-        btnMovil.className = inactivoClass;
-        textoEstado.textContent = "Modo PC (Animaciones ON)";
-        localStorage.setItem('novaplay_modo_rendimiento', 'pc');
+        btnPc.classList.add('activo-azul');
+        localStorage.setItem('portal_modo', 'pc');
       } else {
         cuerpo.classList.remove('modo-pc-activo');
-        btnMovil.className = activoClass;
-        btnPc.className = inactivoClass;
-        textoEstado.textContent = "Modo Móvil (Animaciones OFF)";
-        localStorage.setItem('novaplay_modo_rendimiento', 'movil');
+        btnMovil.classList.add('activo-naranja');
+        localStorage.setItem('portal_modo', 'movil');
       }
     }
 
-    function toggleSidebar() {
-      const sidebar = document.getElementById('sidebar-panel');
-      const overlay = document.getElementById('mobile-overlay');
-      const cerrado = sidebar.classList.contains('-translate-x-full');
-      if (cerrado) {
-        sidebar.classList.remove('-translate-x-full');
-        overlay.classList.remove('hidden');
-      } else {
-        sidebar.classList.add('-translate-x-full');
-        overlay.classList.add('hidden');
-      }
-    }
+    function cambiarTema(clave) {
+      temaActual = clave === 'negro' ? 'negro' : 'blanco';
+      localStorage.setItem('portal_tema', temaActual);
 
-    function cerrarSidebarMobile() {
-      if (window.innerWidth < 768) {
-        document.getElementById('sidebar-panel').classList.add('-translate-x-full');
-        document.getElementById('mobile-overlay').classList.add('hidden');
-      }
-    }
-
-    function cambiarTema(clave, cerrarMenu = false) {
-      temaActual = clave === 'blanco' ? 'blanco' : 'negro';
-      localStorage.setItem('novaplay_tema_bn', temaActual);
-
-      const esBlanco = temaActual === 'blanco';
-      const textoTemaActivo = document.getElementById('texto-tema-activo');
+      const cuerpo = document.getElementById('cuerpo-principal');
       const btnBlanco = document.getElementById('btn-tema-blanco');
       const btnNegro = document.getElementById('btn-tema-negro');
-      const cajaRendimiento = document.getElementById('caja-rendimiento');
-      const btnMenuMovil = document.getElementById('btn-menu-movil');
 
-      if (esBlanco) {
-        document.body.style.backgroundColor = '#f4f4f5';
-        document.body.style.color = '#09090b';
-        document.getElementById('sidebar-panel').style.cssText = 'background-color: #ffffff; color: #09090b; border-right: 1px solid #d4d4d8;';
-        document.getElementById('logo-header-box').style.cssText = 'background-color: #09090b; color: #ffffff;';
-        document.getElementById('barra-superior').style.cssText = 'background-color: #ffffff; color: #09090b; border-bottom: 1px solid #d4d4d8;';
-        document.getElementById('banner-badge').style.cssText = 'background-color: #09090b; color: #ffffff;';
-        document.getElementById('footer-principal').style.cssText = 'background-color: #ffffff; color: #3f3f46; border-top: 1px solid #d4d4d8;';
-        cajaRendimiento.className = "p-3.5 rounded-2xl border border-zinc-200 bg-zinc-50 space-y-2.5";
-        btnMenuMovil.className = "md:hidden px-3 py-2 rounded-xl bg-zinc-100 text-zinc-950 border border-zinc-300 text-xs font-bold";
-        btnBlanco.className = "p-3 rounded-xl text-xs font-bold bg-zinc-950 text-white border border-zinc-950 shadow-sm text-center transition";
-        btnNegro.className = "p-3 rounded-xl text-xs font-semibold bg-zinc-100 text-zinc-700 border border-zinc-300 text-center transition";
-        textoTemaActivo.textContent = "Blanco";
+      btnBlanco.classList.remove('activo-lima', 'activo-naranja', 'activo-azul');
+      btnNegro.classList.remove('activo-lima', 'activo-naranja', 'activo-azul');
+
+      if (temaActual === 'negro') {
+        cuerpo.classList.add('tema-negro');
+        btnNegro.classList.add('activo-lima');
       } else {
-        document.body.style.backgroundColor = '#09090b';
-        document.body.style.color = '#fafafa';
-        document.getElementById('sidebar-panel').style.cssText = 'background-color: #000000; color: #fafafa; border-right: 1px solid #27272a;';
-        document.getElementById('logo-header-box').style.cssText = 'background-color: #ffffff; color: #09090b;';
-        document.getElementById('barra-superior').style.cssText = 'background-color: #000000; color: #fafafa; border-bottom: 1px solid #27272a;';
-        document.getElementById('banner-badge').style.cssText = 'background-color: #ffffff; color: #09090b;';
-        document.getElementById('footer-principal').style.cssText = 'background-color: #000000; color: #a1a1aa; border-top: 1px solid #27272a;';
-        cajaRendimiento.className = "p-3.5 rounded-2xl border border-zinc-800 bg-zinc-950 space-y-2.5";
-        btnMenuMovil.className = "md:hidden px-3 py-2 rounded-xl bg-zinc-900 text-white border border-zinc-700 text-xs font-bold";
-        btnNegro.className = "p-3 rounded-xl text-xs font-bold bg-white text-zinc-950 border border-white shadow-sm text-center transition";
-        btnBlanco.className = "p-3 rounded-xl text-xs font-semibold bg-zinc-900 text-zinc-400 border border-zinc-800 text-center transition";
-        textoTemaActivo.textContent = "Negro";
+        cuerpo.classList.remove('tema-negro');
+        btnBlanco.classList.add('activo-lima');
       }
-
-      document.querySelectorAll('.boton-portal').forEach(el => {
-        el.style.cssText = esBlanco
-          ? "background-color: #ffffff; border-color: #d4d4d8;"
-          : "background-color: #111114; border-color: #27272a;";
-      });
-
-      document.querySelectorAll('.icono-portal').forEach(el => {
-        el.className = esBlanco
-          ? "icon-box icono-portal w-14 h-14 rounded-2xl bg-zinc-100 border border-zinc-200 flex items-center justify-center overflow-hidden p-1.5 shrink-0"
-          : "icon-box icono-portal w-14 h-14 rounded-2xl bg-zinc-950 border border-zinc-800 flex items-center justify-center overflow-hidden p-1.5 shrink-0";
-      });
-
-      document.querySelectorAll('.titulo-portal').forEach(el => {
-        el.className = esBlanco
-          ? "titulo-portal block text-base sm:text-lg font-extrabold text-zinc-950 tracking-tight truncate"
-          : "titulo-portal block text-base sm:text-lg font-extrabold text-zinc-50 tracking-tight truncate";
-      });
-
-      document.querySelectorAll('.sub-portal').forEach(el => {
-        el.className = esBlanco
-          ? "sub-portal block text-xs text-zinc-600 leading-snug mt-0.5"
-          : "sub-portal block text-xs text-zinc-400 leading-snug mt-0.5";
-      });
-
-      document.querySelectorAll('.flecha-portal').forEach(el => {
-        el.className = esBlanco
-          ? "flecha-portal text-lg font-extrabold text-zinc-950 shrink-0"
-          : "flecha-portal text-lg font-extrabold text-white shrink-0";
-      });
-
-      const modoActual = localStorage.getItem('novaplay_modo_rendimiento') || (window.innerWidth < 768 ? 'movil' : 'pc');
-      cambiarModoRendimiento(modoActual);
-      if (cerrarMenu) cerrarSidebarMobile();
     }
 
     (function inicializar() {
-      const temaGuardado = localStorage.getItem('novaplay_tema_bn') || 'negro';
-      cambiarTema(temaGuardado, false);
+      const temaGuardado = localStorage.getItem('portal_tema') || 'blanco';
+      cambiarTema(temaGuardado);
 
-      const modoGuardado = localStorage.getItem('novaplay_modo_rendimiento');
-      if (modoGuardado) {
-        cambiarModoRendimiento(modoGuardado);
-      } else {
-        cambiarModoRendimiento(window.innerWidth < 768 ? 'movil' : 'pc');
-      }
+      const modoGuardado = localStorage.getItem('portal_modo') || (window.innerWidth < 768 ? 'movil' : 'pc');
+      cambiarModoRendimiento(modoGuardado);
+
+      actualizarRelojBienvenida();
+      setInterval(actualizarRelojBienvenida, 1000);
     })();
   </script>
 </body>
